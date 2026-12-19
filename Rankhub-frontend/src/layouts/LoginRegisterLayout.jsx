@@ -1,5 +1,5 @@
 import PropTypes from "prop-types";
-import "../styles/login/Login.css";
+import "../styles/login/login.css";
 import ThemeToggleButton from "../components/ThemeToggleButton";
 const LoginRegisterLayout = ({ children }) => {
   return (
