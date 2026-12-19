@@ -1,19 +1,13 @@
-import { useMemo } from "react";
 import {
   buildDuelChartModel,
   buildPositionChartModel,
 } from "../utils/playerPageCharts";
+import { useTheme } from "../../../context/ThemeContext";
 
 const usePlayerPageCharts = ({ historicos, playerId }) => {
-  const positionChartModel = useMemo(
-    () => buildPositionChartModel({ historicos, playerId }),
-    [historicos, playerId],
-  );
-
-  const duelChartModel = useMemo(
-    () => buildDuelChartModel({ historicos, playerId }),
-    [historicos, playerId],
-  );
+  useTheme();
+  const positionChartModel = buildPositionChartModel({ historicos, playerId });
+  const duelChartModel = buildDuelChartModel({ historicos, playerId });
 
   return {
     positionChartModel,

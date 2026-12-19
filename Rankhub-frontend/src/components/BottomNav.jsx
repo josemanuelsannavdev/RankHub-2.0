@@ -13,7 +13,7 @@ function BottomNav({
   const roleAdmin = currentRanking?.role === "ADMIN";
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-white/10">
+    <div className="fixed bottom-0 left-0 right-0 bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-on-surface/10">
       <div className="flex justify-around items-center py-3">
         {/* Añadir jugador */}
         <button

@@ -27,7 +27,7 @@ const DuelFilters = ({ searchValue, onSearchChange, onClearFilters }) => {
           type="text"
           value={searchValue}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:ring-primary focus:border-primary"
+          className="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-on-surface/5 border border-slate-200 dark:border-on-surface/10 text-sm focus:ring-primary focus:border-primary"
           placeholder="Search duels by name..."
         />
       </div>

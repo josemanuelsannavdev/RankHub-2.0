@@ -5,7 +5,7 @@ const InvitationCard = ({ invitation, onClickCancel }) => {
   
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low/40 p-5 shadow-[0_4px_24px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-300 hover:border-slate-300/40`}
+      className={`group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low/40 p-5 shadow-[0_4px_24px_rgb(var(--palette-black-DEFAULT)/0.4)] backdrop-blur-md transition-all duration-300 hover:border-slate-300/40`}
     >
       <div
         className={`absolute top-0 left-0 h-full w-1 bg-transparent transition-all duration-300 group-hover:bg-slate-300`}

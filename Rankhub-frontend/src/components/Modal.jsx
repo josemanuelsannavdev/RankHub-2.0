@@ -16,12 +16,12 @@ const Modal = ({children,title,description}) => {
   }, []);
   
   return (
-    <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white min-h-screen">
+    <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-on-surface min-h-screen">
       <div className="fixed inset-0 z-[60] bg-black/80 backdrop-blur-sm transition-opacity"></div>
       <div className="fixed inset-0 z-[70] flex items-center justify-center px-4 pointer-events-none">
-        <div className="w-full max-w-sm bg-[#1a1a0d] border border-white/10 rounded-[2.5rem] shadow-2xl pointer-events-auto flex flex-col max-h-[90vh] overflow-hidden">
+        <div className="w-full max-w-sm bg-surface-modal border border-on-surface/10 rounded-[2.5rem] shadow-2xl pointer-events-auto flex flex-col max-h-[90vh] overflow-hidden">
           <div className="px-6 pt-8 pb-4">
-            <h2 className="text-2xl font-extrabold text-white mb-1">
+            <h2 className="text-2xl font-extrabold text-on-surface mb-1">
               {title}
             </h2>
             <p className="text-xs text-slate-400 font-medium">

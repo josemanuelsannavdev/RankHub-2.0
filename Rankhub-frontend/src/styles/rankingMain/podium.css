@@ -1,9 +1,21 @@
 .podium-gradient-1 {
-    background: linear-gradient(180deg, #f9f506 0%, #b8b504 100%)
+    background: linear-gradient(
+        180deg,
+        rgb(var(--color-primary)) 0%,
+        rgb(var(--color-primary-fixed-dim)) 100%
+    )
     }
 .podium-gradient-2 {
-    background: linear-gradient(180deg, #d1d5db 0%, #9ca3af 100%)
+    background: linear-gradient(
+        180deg,
+        rgb(var(--color-secondary)) 0%,
+        rgb(var(--color-secondary-fixed-dim)) 100%
+    )
     }
 .podium-gradient-3 {
-    background: linear-gradient(180deg, #cd7f32 0%, #a0522d 100%)
+    background: linear-gradient(
+        180deg,
+        rgb(var(--color-tertiary)) 0%,
+        rgb(var(--color-tertiary-dark)) 100%
+    )
     }

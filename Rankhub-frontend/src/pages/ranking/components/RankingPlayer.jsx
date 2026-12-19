@@ -11,7 +11,7 @@ function RankingPlayer({ player, position }) {
   const navigate = useNavigate();
 
   return (
-    <div className="flex items-center gap-4 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 p-3 rounded-xl shadow-sm">
+    <div className="flex items-center gap-4 bg-white dark:bg-on-surface/5 border border-slate-200 dark:border-on-surface/10 p-3 rounded-xl shadow-sm">
       {/* posición */}
       <div className="w-8 text-center text-slate-400 font-bold text-lg">
         {position}

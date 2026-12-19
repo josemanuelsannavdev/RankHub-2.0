@@ -43,7 +43,7 @@ function Chat({ messages = [], currentUserName }) {
           );
         })
       ) : (
-        <div className="flex min-h-[220px] items-center justify-center rounded-2xl border border-white/5 bg-slate-900/30 p-6 text-center">
+        <div className="flex min-h-[220px] items-center justify-center rounded-2xl border border-on-surface/5 bg-slate-900/30 p-6 text-center">
           <p className="text-sm text-slate-400">
             This is the beginning of the chat. Start by sending a message.
           </p>

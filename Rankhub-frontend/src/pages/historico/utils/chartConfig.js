@@ -1,26 +1,23 @@
-/**
- * Chart configuration constants and styling
- */
+import { getThemeColor } from "../../../utils/themeColors";
 
-export const CHART_COLORS = [
-  "#f9f506", // primary yellow
-  "#d1d5db", // secondary gray
-  "#cd7f32", // tertiary bronze
-  "#22c55e", // winner green
-  "#ef4444", // loser red
-  "#0F84EB", // blue
-  "#65d6a9", // mint
-  "#FF7F50", // coral
-  "#FF00FF", // magenta
-  "#00FFFF", // cyan
-  "#590466", // purple
-  "#008080", // teal
-  "#a19f9f", // gray
-  "#ca984d", // brown
-  "#b34dca", // morao
-  "#b1b448", // olive
+export const CHART_COLOR_TOKENS = [
+  "primary",
+  "secondary",
+  "tertiary",
+  "winner",
+  "loser",
+  "chart-blue",
+  "chart-mint",
+  "chart-coral",
+  "chart-magenta",
+  "chart-cyan",
+  "chart-purple",
+  "chart-teal",
+  "chart-gray",
+  "chart-brown",
+  "chart-orchid",
+  "chart-olive",
 ];
-
 
 export const getChartOptions = () => ({
   responsive: true,
@@ -29,7 +26,7 @@ export const getChartOptions = () => ({
     legend: {
       position: "top",
       labels: {
-        color: "#cbc8ab",
+        color: getThemeColor("on-surface-variant"),
         font: { family: "Lexend", weight: "600" },
       },
     },
@@ -37,12 +34,12 @@ export const getChartOptions = () => ({
   scales: {
     y: {
       reverse: true,
-      ticks: { color: "#cbc8ab" },
-      grid: { color: "rgba(203, 200, 171, 0.1)" },
+      ticks: { color: getThemeColor("on-surface-variant") },
+      grid: { color: getThemeColor("on-surface-variant", 0.1) },
     },
     x: {
-      ticks: { color: "#cbc8ab" },
-      grid: { color: "rgba(203, 200, 171, 0.1)" },
+      ticks: { color: getThemeColor("on-surface-variant") },
+      grid: { color: getThemeColor("on-surface-variant", 0.1) },
     },
   },
 });

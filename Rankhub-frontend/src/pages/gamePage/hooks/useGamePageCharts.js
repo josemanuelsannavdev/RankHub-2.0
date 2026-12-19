@@ -1,11 +1,9 @@
-import { useMemo } from "react";
 import { buildPositionChartModel } from "../utils/gamePageCharts";
+import { useTheme } from "../../../context/ThemeContext";
 
 const useGamePageCharts = ({ historicos, gameId }) => {
-  const positionChartModel = useMemo(
-    () => buildPositionChartModel({ historicos, gameId }),
-    [historicos, gameId],
-  );
+  useTheme();
+  const positionChartModel = buildPositionChartModel({ historicos, gameId });
 
   return {
     positionChartModel,

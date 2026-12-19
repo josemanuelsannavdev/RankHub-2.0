@@ -19,10 +19,10 @@ const ROLE_TAB_CONFIG = {
   guest: {
     title: "GUEST",
     badgeText: "SECTION",
-    badgeClassName: "bg-[#cd7f32]/20 text-[#cd7f32] border border-[#cd7f32]/35",
+    badgeClassName: "bg-tertiary/20 text-tertiary border border-tertiary/35",
     variant: "guest",
     buttonClassName:
-      "data-[active=true]:bg-[#cd7f32]/20 data-[active=true]:text-[#cd7f32] data-[active=true]:border-[#cd7f32]/40",
+      "data-[active=true]:bg-tertiary/20 data-[active=true]:text-tertiary data-[active=true]:border-tertiary/40",
   },
 };
 
@@ -54,7 +54,7 @@ const MembersSection = ({
     <section className="mb-12">
       <div className="mb-6 flex items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-extrabold uppercase tracking-tight text-white">
+          <h2 className="text-2xl font-extrabold uppercase tracking-tight text-on-surface">
             Members
           </h2>
           <p className="text-xs font-medium uppercase tracking-widest text-slate-400">

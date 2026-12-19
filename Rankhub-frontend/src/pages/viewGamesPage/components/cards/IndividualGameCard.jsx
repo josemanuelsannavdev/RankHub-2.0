@@ -23,7 +23,7 @@ const IndividualGameCard = ({
           <h3 className="text-lg font-bold">{gameTitle}</h3>
         </div>
       </div>
-      <div className="border-t border-slate-100 dark:border-white/5 pt-3">
+      <div className="border-t border-slate-100 dark:border-on-surface/5 pt-3">
         <div className="flex flex-col gap-2">
           {participants.map((participant, index) => (
             <div
@@ -35,7 +35,7 @@ const IndividualGameCard = ({
                   className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-[10px] ${
                     index === 0
                       ? "bg-primary text-background-dark"
-                      : "bg-slate-200 dark:bg-white/10"
+                      : "bg-slate-200 dark:bg-on-surface/10"
                   }`}
                 >
                   {index + 1}
@@ -43,7 +43,7 @@ const IndividualGameCard = ({
 
                 <div
                   key={participant.player?.name || participant.guestName || index}
-                  className={`inline-flex items-center gap-2 bg-slate-100 dark:bg-white/5 px-3 py-1 rounded-full border border-slate-200 dark:border-white/10 max-w-max whitespace-nowrap`}
+                  className={`inline-flex items-center gap-2 bg-slate-100 dark:bg-on-surface/5 px-3 py-1 rounded-full border border-slate-200 dark:border-on-surface/10 max-w-max whitespace-nowrap`}
                 >
                   {participant.player?.image ? (
                   <div
@@ -54,7 +54,7 @@ const IndividualGameCard = ({
                         : "none",
                       backgroundColor: participant.player.image
                         ? "transparent"
-                        : "#cbd5e1",
+                        : "rgb(var(--palette-slate-300))",
                     }}
                   ></div>) : (
                     <div className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center border-2 border-dashed border-slate-500 ">

@@ -54,7 +54,7 @@ const sideColors = {
         <button
           type="button"
           onClick={onDelete}
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-orange-400 hover:bg-orange-400/20 transition-colors"
+          className="w-8 h-8 flex items-center justify-center rounded-lg bg-on-surface/5 text-orange-400 hover:bg-orange-400/20 transition-colors"
         >
           <span className="material-symbols-outlined text-lg">delete</span>
         </button>

@@ -42,7 +42,7 @@ const RankingMembersPage = () => {
   });
 
   return (
-    <div className="bg-surface min-h-screen pb-24 text-slate-900 dark:text-white">
+    <div className="bg-surface min-h-screen pb-24 text-slate-900 dark:text-on-surface">
       <div className="fixed top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="fixed bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
 

@@ -4,10 +4,10 @@ function TeamMemberCard({ name, role, avatarUrl, onRemove }) {
   const isImageAvatar = Boolean(avatarUrl);
 
   return (
-    <div className="flex items-center justify-between bg-white/5 p-3 rounded-2xl border border-white/5">
+    <div className="flex items-center justify-between bg-on-surface/5 p-3 rounded-2xl border border-on-surface/5">
       <div className="flex items-center gap-3">
         <div
-          className={`w-10 h-10 rounded-full border-2 ${isImageAvatar ? "border-primary/30 bg-cover" : "border-white/10 bg-slate-800 flex items-center justify-center text-slate-500"}`}
+          className={`w-10 h-10 rounded-full border-2 ${isImageAvatar ? "border-primary/30 bg-cover" : "border-on-surface/10 bg-slate-800 flex items-center justify-center text-slate-500"}`}
           style={
             isImageAvatar
               ? { backgroundImage: `url('${avatarUrl}')` }
@@ -23,7 +23,7 @@ function TeamMemberCard({ name, role, avatarUrl, onRemove }) {
           )}
         </div>
         <div>
-          <p className="text-sm font-bold text-white leading-none">{name}</p>
+          <p className="text-sm font-bold text-on-surface leading-none">{name}</p>
           <p className="text-[10px] text-primary/70 uppercase tracking-tighter mt-1">
             {role}
           </p>

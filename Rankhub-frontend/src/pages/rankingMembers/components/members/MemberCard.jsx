@@ -2,12 +2,12 @@ import PropTypes from "prop-types";
 
 const variantStyles = {
   guest: {
-    cardHoverBorder: "hover:border-[#cd7f32]/40",
-    accentBar: "group-hover:bg-[#cd7f32]",
-    iconText: "text-[#cd7f32]",
-    iconBorder: "border-[#cd7f32]/20",
-    titleHover: "group-hover:text-[#cd7f32]",
-    buttonHover: "hover:text-[#cd7f32] active:bg-[#cd7f32]/10",
+    cardHoverBorder: "hover:border-tertiary/40",
+    accentBar: "group-hover:bg-tertiary",
+    iconText: "text-tertiary",
+    iconBorder: "border-tertiary/20",
+    titleHover: "group-hover:text-tertiary",
+    buttonHover: "hover:text-tertiary active:bg-tertiary/10",
   },
   subadmin: {
     cardHoverBorder: "hover:border-slate-300/40",
@@ -29,7 +29,7 @@ const MemberCard = ({ member, variant = "subadmin" , onClickOption } ) => {
   
   return (
     <div
-      className={`group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low/40 p-5 shadow-[0_4px_24px_rgba(0,0,0,0.4)] backdrop-blur-md transition-all duration-300 ${styles.cardHoverBorder}`}
+      className={`group relative overflow-hidden rounded-xl border border-outline-variant bg-surface-container-low/40 p-5 shadow-[0_4px_24px_rgb(var(--palette-black-DEFAULT)/0.4)] backdrop-blur-md transition-all duration-300 ${styles.cardHoverBorder}`}
     >
       <div
         className={`absolute top-0 left-0 h-full w-1 bg-transparent transition-all duration-300 ${styles.accentBar}`}

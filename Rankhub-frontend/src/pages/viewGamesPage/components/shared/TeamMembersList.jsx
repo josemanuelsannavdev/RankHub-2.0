@@ -6,7 +6,7 @@ const TeamMembersList = ({ members, isSecondTeam = false }) => {
       {members.map((member, index) => (
         <div
           key={member.player?.name || member.guestName || index}
-          className={`flex items-center gap-2 bg-slate-100 dark:bg-white/5 px-2 py-1 rounded-full border border-slate-200 dark:border-white/10 ${
+          className={`flex items-center gap-2 bg-slate-100 dark:bg-on-surface/5 px-2 py-1 rounded-full border border-slate-200 dark:border-on-surface/10 ${
             isSecondTeam ? "opacity-80" : ""
           }`}
         >
@@ -19,7 +19,7 @@ const TeamMembersList = ({ members, isSecondTeam = false }) => {
                   : "none",
                 backgroundColor: member.player.image
                   ? "transparent"
-                  : "#cbd5e1",
+                  : "rgb(var(--palette-slate-300))",
               }}
             ></div>
           ) : (

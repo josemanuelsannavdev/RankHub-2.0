@@ -16,7 +16,7 @@ const TeamGameCard = ({ gameTitle, date, time, teams, onMenuClick }) => {
           <h3 className="text-lg font-bold">{gameTitle}</h3>
         </div>
       </div>
-      <div className="space-y-6 border-t border-slate-100 dark:border-white/5 pt-3">
+      <div className="space-y-6 border-t border-slate-100 dark:border-on-surface/5 pt-3">
         {teams.map((team, teamIndex) => (
           <div key={team.name} className="space-y-3">
             <div className="flex items-center justify-between mb-3">

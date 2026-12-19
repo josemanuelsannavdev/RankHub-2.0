@@ -40,13 +40,13 @@ const IconSelect = ({ selected, onSelect }) => {
                         ${
                             selected === icon
                             ? "bg-primary/20 scale-105"
-                            : "hover:bg-white/10"
+                            : "hover:bg-on-surface/10"
                         }
                         `}
                     >
                         <span
                         className={`material-symbols-outlined text-xl transition-colors
-                            ${selected === icon ? "text-primary" : "text-slate-500 group-hover:text-white"}
+                            ${selected === icon ? "text-primary" : "text-slate-500 group-hover:text-on-surface"}
                         `}
                         >
                         {icon}

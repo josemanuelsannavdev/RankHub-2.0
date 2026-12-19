@@ -35,7 +35,7 @@ const DuelGameCard = ({
       <h3 className="text-lg font-bold mb-4">{gameTitle}</h3>
       <div className="grid grid-cols-2 gap-4 mb-4 relative">
         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10">
-          <div className="bg-background-dark/80 dark:bg-background-dark border border-white/10 w-8 h-8 rounded-full flex items-center justify-center">
+          <div className="bg-background-dark/80 dark:bg-background-dark border border-on-surface/10 w-8 h-8 rounded-full flex items-center justify-center">
             <span className="text-[10px] font-black italic text-primary">
               VS
             </span>
@@ -103,7 +103,7 @@ const DuelGameCard = ({
           </div>
         </div>
       </div>
-      <div className="flex items-center justify-end pt-3 border-t border-slate-100 dark:border-white/5">
+      <div className="flex items-center justify-end pt-3 border-t border-slate-100 dark:border-on-surface/5">
         <div className="flex items-center gap-1">
           <span className="text-xs font-bold uppercase tracking-tight text-slate-500">
             Bet:

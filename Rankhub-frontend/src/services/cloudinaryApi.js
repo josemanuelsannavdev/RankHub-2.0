@@ -1,7 +1,7 @@
 import axios from "axios";
 
-const CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "ddozmxguw";
-const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "Ranking";
+const UPLOAD_URL = import.meta.env.VITE_CLOUDINARY_UPLOAD_URL;
+const UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
 
 export const uploadImageToCloudinary = async (file) => {
   if (!file) {
@@ -12,10 +12,7 @@ export const uploadImageToCloudinary = async (file) => {
   formData.append("file", file);
   formData.append("upload_preset", UPLOAD_PRESET);
 
-  const response = await axios.post(
-    `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-    formData,
-  );
+  const response = await axios.post(UPLOAD_URL, formData);
 
   return response.data.secure_url;
 };

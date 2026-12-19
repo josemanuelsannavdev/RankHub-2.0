@@ -15,7 +15,7 @@ function ViewEventsPage() {
   const { currentEvents, finishedEvents, closedEvents, handleFinishEvent } = useEvent();
 
   return (
-    <div className="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-white">
+    <div className="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-on-surface">
       <Header title="Bets Events" />
       <main className="px-4 pb-32">
         <EventStatusTabs activeMode={selectedTab} onModeChange={setSelectedTab} />

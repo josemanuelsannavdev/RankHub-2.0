@@ -13,7 +13,7 @@ function PlayerCard({
   position,
 }) {
   return (
-    <div className="flex items-center gap-3 bg-white/5 border border-white/10 p-3 rounded-2xl">
+    <div className="flex items-center gap-3 bg-on-surface/5 border border-on-surface/10 p-3 rounded-2xl">
       <div>{position}.</div>
       {avatarUrl ? (
         <div
@@ -40,7 +40,7 @@ function PlayerCard({
           type="button"
           onClick={onMoveUp}
           disabled={!canMoveUp}
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-slate-400 enabled:hover:bg-green-400/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed text-winner-green"
+          className="w-8 h-8 flex items-center justify-center rounded-lg bg-on-surface/5 text-slate-400 enabled:hover:bg-green-400/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed text-winner-green"
         >
           <span className="material-symbols-outlined text-lg">arrow_upward</span>
         </button>
@@ -48,14 +48,14 @@ function PlayerCard({
           type="button"
           onClick={onMoveDown}
           disabled={!canMoveDown}
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5  text-red-400 enabled:hover:bg-red-400/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed "
+          className="w-8 h-8 flex items-center justify-center rounded-lg bg-on-surface/5  text-red-400 enabled:hover:bg-red-400/20 transition-colors disabled:opacity-40 disabled:cursor-not-allowed "
         >
           <span className="material-symbols-outlined text-lg">arrow_downward</span>
         </button>
         <button
           type="button"
           onClick={onDelete}
-          className="w-8 h-8 flex items-center justify-center rounded-lg bg-white/5 text-orange-400 hover:bg-orange-400/20 transition-colors"
+          className="w-8 h-8 flex items-center justify-center rounded-lg bg-on-surface/5 text-orange-400 hover:bg-orange-400/20 transition-colors"
         >
           <span className="material-symbols-outlined text-lg">delete</span>
         </button>

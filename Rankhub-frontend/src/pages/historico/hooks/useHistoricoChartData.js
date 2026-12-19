@@ -3,9 +3,11 @@ import gatewayApi from "../../../services/gatewayApi";
 import { useRanking } from "../../../context/RankingContext";
 import { getMyPlayers } from "../../../services/playerApi";
 import { buildChartData } from "../utils/chartDataBuilder";
+import { useTheme } from "../../../context/ThemeContext";
 
 
 const useHistoricoChartData = () => {
+  useTheme();
   const { currentRanking } = useRanking();
   const [historicos, setHistoricos] = useState([]);
   const [players, setPlayers] = useState([]);

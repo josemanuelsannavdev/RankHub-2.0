@@ -1,6 +1,6 @@
 function ChatButton({OnClick}) {
   return (
-    <div className="px-4 py-3 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-white/5">
+    <div className="px-4 py-3 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-on-surface/5">
       
       <div className="flex items-end gap-2">
         

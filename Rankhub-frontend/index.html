@@ -1,16 +1,25 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" class="dark" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem("rankhub-theme");
+      const theme = savedTheme === "light" ? "light" : "dark";
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle("dark", theme === "dark");
+    } catch (error) {
+      console.error("Could not read the saved theme.", error);
+    }
+  </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>rankhub-frontend</title>
 
 
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link href="%VITE_GOOGLE_FONTS_LEXEND_URL%" rel="stylesheet">
+  <link href="%VITE_GOOGLE_FONTS_MATERIAL_SYMBOLS_URL%" rel="stylesheet">
 
 </head>
 

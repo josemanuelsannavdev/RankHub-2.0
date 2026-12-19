@@ -13,8 +13,8 @@ const SubmitButton = ({text}) => {
         tracking-widest
         py-4
         rounded-xl
-        shadow-[0_4px_20px_rgba(249,245,6,0.3)]
-        hover:shadow-[0_4px_30px_rgba(249,245,6,0.5)]
+        shadow-[0_4px_20px_rgb(var(--color-primary)/0.3)]
+        hover:shadow-[0_4px_30px_rgb(var(--color-primary)/0.5)]
         hover:brightness-110
         active:scale-95
         transition-all

@@ -28,25 +28,25 @@ function GameSelector({ options, value, onGameChange }) {
             id="create-game-selector"
             value={selectedGameName}
             onChange={handleGameChange}
-            className="w-full appearance-none rounded-2xl border border-white/10 bg-white/5 py-4 pl-4 pr-12 text-sm font-semibold text-white transition-all duration-200 hover:bg-white/10 hover:border-white/20 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
+            className="w-full appearance-none rounded-2xl border border-on-surface/10 bg-on-surface/5 py-4 pl-4 pr-12 text-sm font-semibold text-on-surface transition-all duration-200 hover:bg-on-surface/10 hover:border-on-surface/20 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
             style={{ colorScheme: "dark" }}
           >
-            <option value="" className="bg-background-dark text-white">
+            <option value="" className="bg-background-dark text-on-surface">
               Select a game
             </option>
             {isLoading && (
-              <option className="bg-background-dark text-white">
+              <option className="bg-background-dark text-on-surface">
                 Loading options...
               </option>
             )}
             {!isLoading && visibleGameNames.length === 0 && (
-              <option className="bg-background-dark text-white">
+              <option className="bg-background-dark text-on-surface">
                 No games available
               </option>
             )}
             {!isLoading &&
               visibleGameNames.map((option) => (
-                <option key={option} className="bg-background-dark text-white">
+                <option key={option} className="bg-background-dark text-on-surface">
                   {option}
                 </option>
               ))}
@@ -54,7 +54,7 @@ function GameSelector({ options, value, onGameChange }) {
         </div>
         <button
           type="button"
-          className="bg-white/10 hover:bg-white/20 p-4 rounded-xl flex items-center justify-center border border-white/10 transition-colors"
+          className="bg-on-surface/10 hover:bg-on-surface/20 p-4 rounded-xl flex items-center justify-center border border-on-surface/10 transition-colors"
           onClick={handleClickAddGame}
         >
           <span className="material-symbols-outlined text-primary">

@@ -10,7 +10,7 @@ function GameModeTabs({ activeMode, onModeChange }) {
   const activeIndex = modes.findIndex((mode) => mode.id === activeMode);
 
   return (
-    <div className="mt-4 p-1 rounded-2xl border border-white/10 bg-white/5">
+    <div className="mt-4 p-1 rounded-2xl border border-on-surface/10 bg-on-surface/5">
       <div className="relative flex">
         <div
           className="absolute top-0 bottom-0 rounded-xl bg-primary shadow-sm transition-transform duration-300 ease-out"

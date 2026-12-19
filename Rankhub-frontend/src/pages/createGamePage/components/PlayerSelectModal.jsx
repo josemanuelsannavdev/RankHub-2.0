@@ -31,7 +31,7 @@ function PlayerSelectModal({ onClose, onPlayerAdded, selectedPlayerIds }) {
             return (
               <div
                 key={playerId}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-3"
+                className="flex items-center gap-3 rounded-2xl border border-on-surface/10 bg-on-surface/5 p-3"
               >
                 {player?.image ? (
                   <div
@@ -48,12 +48,12 @@ function PlayerSelectModal({ onClose, onPlayerAdded, selectedPlayerIds }) {
                   </div>
                 )}
 
-                <p className="flex-1 text-sm font-semibold text-white truncate">
+                <p className="flex-1 text-sm font-semibold text-on-surface truncate">
                   {player?.name || "Player"}
                 </p>
                 <button
                   type="button"
-                  className="rounded-xl border border-primary/40 bg-primary/20 px-3 py-2 text-xs font-bold uppercase tracking-wider text-primary disabled:cursor-not-allowed disabled:border-white/10 disabled:bg-white/10 disabled:text-slate-400"
+                  className="rounded-xl border border-primary/40 bg-primary/20 px-3 py-2 text-xs font-bold uppercase tracking-wider text-primary disabled:cursor-not-allowed disabled:border-on-surface/10 disabled:bg-on-surface/10 disabled:text-slate-400"
                   onClick={() => onPlayerAdded(player)}
                   disabled={alreadyAdded}
                 >
@@ -67,7 +67,7 @@ function PlayerSelectModal({ onClose, onPlayerAdded, selectedPlayerIds }) {
       <div className="p-6 bg-gradient-to-t from-background-dark to-transparent">
         <button
           type="button"
-          className="w-full rounded-xl border border-white/10 bg-white/5 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10"
+          className="w-full rounded-xl border border-on-surface/10 bg-on-surface/5 py-3 text-sm font-bold uppercase tracking-wider text-on-surface hover:bg-on-surface/10"
           onClick={onClose}
         >
           Close

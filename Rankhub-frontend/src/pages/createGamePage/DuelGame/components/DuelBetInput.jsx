@@ -12,7 +12,7 @@ function DuelBetInput({ value, onChange, inputId = "duel-bet" }) {
       <div className="relative">
         <input
           id={inputId}
-          className="w-full bg-white/5 border border-white/10 rounded-xl py-4 px-12 focus:outline-none focus:ring-2 focus:ring-primary/50 text-white font-medium placeholder:text-slate-600"
+          className="w-full bg-on-surface/5 border border-on-surface/10 rounded-xl py-4 px-12 focus:outline-none focus:ring-2 focus:ring-primary/50 text-on-surface font-medium placeholder:text-slate-600"
           placeholder="Ej: 10 points"
           type="text"
           value={value}

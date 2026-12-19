@@ -1,6 +1,6 @@
 function Filters() {
   return (
-    <div className="px-4 py-3 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-white/5">
+    <div className="px-4 py-3 bg-background-light dark:bg-background-dark border-b border-slate-200 dark:border-on-surface/5">
       
       <div className="flex items-end gap-2">
         
@@ -10,7 +10,7 @@ function Filters() {
             Desde juego
           </label>
 
-          <select id="from-game" className="w-full bg-transparent border border-slate-300 dark:border-white/20 rounded-xl px-2 py-2 text-xs">
+          <select id="from-game" className="w-full bg-transparent border border-slate-300 dark:border-on-surface/20 rounded-xl px-2 py-2 text-xs">
             <option>Juego 1</option>
             <option>Juego 2</option>
             <option>Juego 3</option>
@@ -25,7 +25,7 @@ function Filters() {
             Hasta juego
           </label>
 
-          <select id="to-game" className="w-full bg-transparent border border-slate-300 dark:border-white/20 rounded-xl px-2 py-2 text-xs">
+          <select id="to-game" className="w-full bg-transparent border border-slate-300 dark:border-on-surface/20 rounded-xl px-2 py-2 text-xs">
             <option>Juego 1</option>
             <option>Juego 2</option>
             <option>Juego 3</option>
@@ -49,7 +49,7 @@ function Filters() {
 
           <button
             type="button"
-            className="h-[38px] w-10 flex items-center justify-center border border-slate-300 dark:border-white/20 rounded-xl active:scale-95 transition-transform"
+            className="h-[38px] w-10 flex items-center justify-center border border-slate-300 dark:border-on-surface/20 rounded-xl active:scale-95 transition-transform"
             title="Reestablecer"
           >
             <span className="material-symbols-outlined text-[20px]">

@@ -10,7 +10,7 @@
 
 /* Modo oscuro */
 .dark .main-container {
-  background-color: var(--background-dark);
+  background-color: rgb(var(--color-background));
 }
 
 

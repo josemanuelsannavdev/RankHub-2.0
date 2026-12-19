@@ -51,7 +51,7 @@ const handleGoogleLogin = async () => {
         throw new Error("OAuth authorization URL not found");
       }
 
-      const baseUrl = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8762";
+      const baseUrl = import.meta.env.VITE_API_BASE_URL;
       const authorizationUrl = new URL(`/auth-service${oauthPath}`, baseUrl).toString();
       globalThis.location.assign(authorizationUrl);
     } catch (error) {

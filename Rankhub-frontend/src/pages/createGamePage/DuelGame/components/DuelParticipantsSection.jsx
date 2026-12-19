@@ -18,7 +18,7 @@ function DuelParticipantsSection({
           onRemove={onRemoveWinner}
         />
         <div className="flex justify-center">
-          <div className="bg-background-dark border-2 border-primary w-12 h-12 rounded-full flex items-center justify-center italic font-black text-primary shadow-[0_0_20px_rgba(249,245,6,0.3)]">
+          <div className="bg-background-dark border-2 border-primary w-12 h-12 rounded-full flex items-center justify-center italic font-black text-primary shadow-[0_0_20px_rgb(var(--color-primary)/0.3)]">
             VS
           </div>
         </div>

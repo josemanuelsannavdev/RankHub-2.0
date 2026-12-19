@@ -16,7 +16,7 @@ const GameTabSelector = ({ activeTab, onChange }) => {
   
   return (
     <section className="pt-6">
-      <div className="bg-white/50 dark:bg-white/5 p-1 rounded-2xl flex border border-slate-200 dark:border-white/10">
+      <div className="bg-on-surface/50 dark:bg-on-surface/5 p-1 rounded-2xl flex border border-slate-200 dark:border-on-surface/10">
         {tabs.map((tab) => (
           <button
             key={tab.id}

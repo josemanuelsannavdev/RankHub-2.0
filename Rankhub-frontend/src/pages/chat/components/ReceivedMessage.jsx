@@ -6,7 +6,7 @@ function ReceivedMessage({ message, sender }) {
     
  <div className="flex items-end gap-2 max-w-[85%]">
         
-        <div className="bg-slate-900/80 p-3 rounded-2xl rounded-bl-none border border-white/5">
+        <div className="bg-slate-900/80 p-3 rounded-2xl rounded-bl-none border border-on-surface/5">
           <p className="text-[10px] font-bold text-primary mb-1">{sender}</p>
           <p className="text-sm">{message}</p>
         </div>

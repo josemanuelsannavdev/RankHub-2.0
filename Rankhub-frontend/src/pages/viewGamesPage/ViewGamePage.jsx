@@ -27,7 +27,7 @@ const ViewGamePage = () => {
   } = useViewGamesPage();
 
   return (
-    <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white">
+    <div className="bg-background-light dark:bg-background-dark text-slate-900 dark:text-on-surface">
       <Header title="Games List" />
 
       <main className="pb-32 px-4">

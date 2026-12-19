@@ -10,12 +10,12 @@ const variantStyles = {
     buttonHover: "hover:text-primary active:bg-primary/10",
   },
   guest: {
-    cardHoverBorder: "hover:border-[#cd7f32]/40",
-    accentBar: "group-hover:bg-[#cd7f32]",
-    iconText: "text-[#cd7f32]",
-    iconBorder: "border-[#cd7f32]/20",
-    titleHover: "group-hover:text-[#cd7f32]",
-    buttonHover: "hover:text-[#cd7f32] active:bg-[#cd7f32]/10",
+    cardHoverBorder: "hover:border-tertiary/40",
+    accentBar: "group-hover:bg-tertiary",
+    iconText: "text-tertiary",
+    iconBorder: "border-tertiary/20",
+    titleHover: "group-hover:text-tertiary",
+    buttonHover: "hover:text-tertiary active:bg-tertiary/10",
   },
   subadmin: {
     cardHoverBorder: "hover:border-slate-300/40",
@@ -37,7 +37,7 @@ const RankingCard = ({
 
   return (
     <div
-      className={` group relative bg-surface-container-low/40 backdrop-blur-md border border-outline-variant p-5 rounded-xl transition-all duration-300 shadow-[0_4px_24px_rgba(0,0,0,0.4)] overflow-hidden ${
+      className={` group relative bg-surface-container-low/40 backdrop-blur-md border border-outline-variant p-5 rounded-xl transition-all duration-300 shadow-[0_4px_24px_rgb(var(--palette-black-DEFAULT)/0.4)] overflow-hidden ${
         styles.cardHoverBorder
       }`}
     >

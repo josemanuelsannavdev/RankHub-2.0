@@ -28,7 +28,7 @@ function EventCard({ event, onFinish }) {
   };
   return (
     <div
-      className={`bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl mb-4 p-4 shadow-sm relative ${
+      className={`bg-white dark:bg-on-surface/5 border border-slate-200 dark:border-on-surface/10 rounded-2xl mb-4 p-4 shadow-sm relative ${
         isHighlighted ? "border-l-4 border-l-primary" : ""
       } ${isOpacity ? "opacity-90" : ""}`}
     >
@@ -74,7 +74,7 @@ function EventCard({ event, onFinish }) {
                 </span>
               </span>
             ) : (
-              <div className="w-4 h-8 bg-blue-500 shadow-[0_0_12px_rgba(59,130,246,0.8)] rounded-full"></div>
+              <div className="w-4 h-8 bg-blue-500 shadow-[0_0_12px_rgb(var(--color-info)/0.8)] rounded-full"></div>
             )}
             <h2 className="text-xl font-black uppercase tracking-widest text-blue-400 neon-glow-blue">
               BLUE SIDE
@@ -105,7 +105,7 @@ function EventCard({ event, onFinish }) {
                 </span>
               </span>
             ) : (
-              <div className="w-4 h-8 bg-red-600 shadow-[0_0_12px_rgba(239,68,68,0.8)] rounded-full"></div>
+              <div className="w-4 h-8 bg-red-600 shadow-[0_0_12px_rgb(var(--color-loser)/0.8)] rounded-full"></div>
             )}
             <h2 className="text-xl font-black uppercase tracking-widest text-red-500 neon-glow-red">
               RED SIDE
@@ -160,7 +160,7 @@ function EventCard({ event, onFinish }) {
           <button
             type="button"
             onClick={() => handleFinishEvent(event.blueSide.id)}
-            className="bg-blue-500 hover:scale-105 text-white font-bold py-2 px-6 rounded-xl transition-colors"
+            className="bg-blue-500 hover:scale-105 text-on-surface font-bold py-2 px-6 rounded-xl transition-colors"
           >
             Blues Win
           </button>
@@ -169,7 +169,7 @@ function EventCard({ event, onFinish }) {
           <button
             type="button"
             onClick={() => handleFinishEvent(event.redSide.id)}
-            className="bg-red-500 hover:scale-105 text-white font-bold py-2 px-6 rounded-xl transition-colors"
+            className="bg-red-500 hover:scale-105 text-on-surface font-bold py-2 px-6 rounded-xl transition-colors"
           >
             REDS Win
           </button>

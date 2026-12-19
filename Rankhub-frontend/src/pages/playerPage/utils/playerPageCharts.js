@@ -1,19 +1,12 @@
-const POSITION_BAR_COLORS = [
-  "rgba(249, 245, 6, 0.8)",
-  "rgba(209, 213, 219, 0.8)",
-  "rgba(205, 127, 50, 0.8)",
-];
+import { getThemeColor } from "../../../utils/themeColors";
 
-const POSITION_BORDER_COLORS = [
-  "rgba(249, 245, 6, 0.3)",
-  "rgba(209, 213, 219, 0.3)",
-  "rgba(205, 127, 50, 0.3)",
-];
+const POSITION_COLOR_TOKENS = ["primary", "secondary", "tertiary"];
 
-const DUEL_WIN_COLOR = "rgba(34, 197, 94, 0.7)";
-const DUEL_WIN_BORDER_COLOR = "rgba(34, 197, 94, 1)";
-const DUEL_LOSS_COLOR = "rgba(239, 68, 68, 0.7)";
-const DUEL_LOSS_BORDER_COLOR = "rgba(239, 68, 68, 1)";
+const getPositionBarColors = () =>
+  POSITION_COLOR_TOKENS.map((token) => getThemeColor(token, 0.8));
+
+const getPositionBorderColors = () =>
+  POSITION_COLOR_TOKENS.map((token) => getThemeColor(token, 0.3));
 
 const createStandardBarChartOptions = () => ({
   responsive: true,
@@ -85,7 +78,9 @@ export const buildPositionChartModel = ({ historicos, playerId }) => {
     { length: numJugadores },
     (_, index) => `Position ${index + 1}`,
   );
-  const extraBarsCount = Math.max(posiciones.length - POSITION_BAR_COLORS.length, 0);
+  const positionBarColors = getPositionBarColors();
+  const positionBorderColors = getPositionBorderColors();
+  const extraBarsCount = Math.max(posiciones.length - positionBarColors.length, 0);
 
   return {
     data: {
@@ -95,12 +90,12 @@ export const buildPositionChartModel = ({ historicos, playerId }) => {
           label: "Times in Position",
           data: posiciones,
           borderColor: [
-            ...POSITION_BORDER_COLORS,
-            ...new Array(extraBarsCount).fill("rgba(75, 192, 192, 0.3)"),
+            ...positionBorderColors,
+            ...new Array(extraBarsCount).fill(getThemeColor("chart-extra", 0.3)),
           ],
           backgroundColor: [
-            ...POSITION_BAR_COLORS,
-            ...new Array(extraBarsCount).fill("rgba(75, 192, 192, 0.8)"),
+            ...positionBarColors,
+            ...new Array(extraBarsCount).fill(getThemeColor("chart-extra", 0.8)),
           ],
           borderRadius: 6,
           borderSkipped: false,
@@ -211,16 +206,16 @@ export const buildDuelChartModel = ({ historicos, playerId }) => {
         {
           label: "Wins",
           data: wins,
-          backgroundColor: DUEL_WIN_COLOR,
-          borderColor: DUEL_WIN_BORDER_COLOR,
+          backgroundColor: getThemeColor("winner", 0.7),
+          borderColor: getThemeColor("winner"),
           borderRadius: 6,
           borderSkipped: false,
         },
         {
           label: "Losses",
           data: losses,
-          backgroundColor: DUEL_LOSS_COLOR,
-          borderColor: DUEL_LOSS_BORDER_COLOR,
+          backgroundColor: getThemeColor("loser", 0.7),
+          borderColor: getThemeColor("loser"),
           borderRadius: 6,
           borderSkipped: false,
         },

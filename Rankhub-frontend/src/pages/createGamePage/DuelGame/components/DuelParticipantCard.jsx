@@ -3,16 +3,16 @@ import PropTypes from "prop-types";
 const participantVariants = {
   winner: {
     containerClass:
-      "relative overflow-hidden bg-winner-green/5 border-2 border-winner-green/50 p-4 rounded-3xl flex items-center gap-4 shadow-[0_0_30px_rgba(34,197,94,0.1)]",
+      "relative overflow-hidden bg-winner-green/5 border-2 border-winner-green/50 p-4 rounded-3xl flex items-center gap-4 shadow-[0_0_30px_rgb(var(--color-winner)/0.1)]",
     avatarClass:
       "w-16 h-16 rounded-full bg-center bg-cover border-2 border-winner-green",
     tagClass:
       "text-[10px] font-bold text-winner-green uppercase tracking-widest mb-1 italic",
-    nameClass: "text-lg font-extrabold leading-none text-white",
+    nameClass: "text-lg font-extrabold leading-none text-on-surface",
     subtitleClass: "text-xs text-slate-400 mt-1",
     closeClass: "text-slate-500 hover:text-red-500 p-2",
     badgeClass:
-      "absolute -top-2 -right-2 bg-winner-green text-white rounded-full p-1 border-2 border-background-dark",
+      "absolute -top-2 -right-2 bg-winner-green text-on-surface rounded-full p-1 border-2 border-background-dark",
     badgeIcon: "trophy",
   },
   loser: {

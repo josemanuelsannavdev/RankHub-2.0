@@ -34,7 +34,7 @@ const InvitationsSection = ({ currentRanking, invitations, loading, error, onRet
     <section className="mb-12">
         <div className="mb-6 flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-extrabold uppercase tracking-tight text-white">
+            <h2 className="text-2xl font-extrabold uppercase tracking-tight text-on-surface">
               Invitations Pending
             </h2>
             <p className="text-xs font-medium uppercase tracking-widest text-slate-400">

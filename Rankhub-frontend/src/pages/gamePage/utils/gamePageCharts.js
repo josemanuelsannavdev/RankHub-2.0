@@ -1,14 +1,12 @@
-const POSITION_BAR_COLORS = [
-  "rgba(249, 245, 6, 0.8)",
-  "rgba(209, 213, 219, 0.8)",
-  "rgba(205, 127, 50, 0.8)",
-];
+import { getThemeColor } from "../../../utils/themeColors";
 
-const POSITION_BORDER_COLORS = [
-  "rgba(249, 245, 6, 0.3)",
-  "rgba(209, 213, 219, 0.3)",
-  "rgba(205, 127, 50, 0.3)",
-];
+const POSITION_COLOR_TOKENS = ["primary", "secondary", "tertiary"];
+
+const getPositionBarColors = () =>
+  POSITION_COLOR_TOKENS.map((token) => getThemeColor(token, 0.8));
+
+const getPositionBorderColors = () =>
+  POSITION_COLOR_TOKENS.map((token) => getThemeColor(token, 0.3));
 
 const createStandardBarChartOptions = () => ({
   responsive: true,
@@ -92,10 +90,9 @@ export const buildPositionChartModel = ({ historicos, playerId }) => {
     { length: numJugadores },
     (_, index) => `${playersNames[index] || "Player " + (index + 1)}`,
   );
-  const extraBarsCount = Math.max(
-    posiciones.length - POSITION_BAR_COLORS.length,
-    0,
-  );
+  const positionBarColors = getPositionBarColors();
+  const positionBorderColors = getPositionBorderColors();
+  const extraBarsCount = Math.max(posiciones.length - positionBarColors.length, 0);
 
   return {
     data: {
@@ -105,12 +102,12 @@ export const buildPositionChartModel = ({ historicos, playerId }) => {
           label: "Total points",
           data: posiciones,
           borderColor: [
-            ...POSITION_BORDER_COLORS,
-            ...new Array(extraBarsCount).fill("rgba(75, 192, 192, 0.3)"),
+            ...positionBorderColors,
+            ...new Array(extraBarsCount).fill(getThemeColor("chart-extra", 0.3)),
           ],
           backgroundColor: [
-            ...POSITION_BAR_COLORS,
-            ...new Array(extraBarsCount).fill("rgba(75, 192, 192, 0.8)"),
+            ...positionBarColors,
+            ...new Array(extraBarsCount).fill(getThemeColor("chart-extra", 0.8)),
           ],
           borderRadius: 6,
           borderSkipped: false,

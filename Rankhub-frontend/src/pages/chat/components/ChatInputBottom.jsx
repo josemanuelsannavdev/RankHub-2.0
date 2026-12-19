@@ -9,7 +9,7 @@ function ChatInputBottom({ onSendMessage, disabled = false, statusMessage = "" }
   });
 
   return (
-    <div className="shrink-0 border-t border-white/10 bg-white/5 p-4">
+    <div className="shrink-0 border-t border-on-surface/10 bg-on-surface/5 p-4">
       
       {statusMessage ? (
         <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-slate-400">
@@ -18,7 +18,7 @@ function ChatInputBottom({ onSendMessage, disabled = false, statusMessage = "" }
       ) : null}
       <form className="relative flex items-center gap-2" onSubmit={handleSubmit}>
           <input
-            className="flex-1 rounded-xl border border-white/10 bg-background-dark px-4 py-3 text-sm outline-none focus:border-primary focus:ring-primary"
+            className="flex-1 rounded-xl border border-on-surface/10 bg-background-dark px-4 py-3 text-sm outline-none focus:border-primary focus:ring-primary"
             placeholder="Write a message..."
             type="text"
             value={message}

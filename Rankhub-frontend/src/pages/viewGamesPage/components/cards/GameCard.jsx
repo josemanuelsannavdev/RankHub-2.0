@@ -9,7 +9,7 @@ const GameCard = ({
 }) => {
   return (
     <div
-      className={`bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-2xl p-4 shadow-sm relative ${
+      className={`bg-white dark:bg-on-surface/5 border border-slate-200 dark:border-on-surface/10 rounded-2xl p-4 shadow-sm relative ${
         isHighlighted ? "border-l-4 border-l-primary" : ""
       } ${isOpacity ? "opacity-90" : ""}`}
     >

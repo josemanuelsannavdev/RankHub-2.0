@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useMemo } from "react";
 import { ToastContainer, toast } from "react-toastify";
 import PropTypes from "prop-types";
 import "react-toastify/dist/ReactToastify.css";
+import { getThemeColor } from "../utils/themeColors";
+import { useTheme } from "./ThemeContext";
 
 const ToastContext = createContext();
 
@@ -13,12 +15,12 @@ const TOAST_VARIANT_CLASSES = {
   default: "border-primary/50 before:bg-primary",
 };
 
-const TOAST_PROGRESS_COLORS = {
-  success: "#34d399",
-  error: "#ffb4ab",
-  warning: "#cd7f32",
-  info: "#d1d5db",
-  default: "#f9f506",
+const TOAST_PROGRESS_COLOR_TOKENS = {
+  success: "toast-success",
+  error: "error",
+  warning: "tertiary",
+  info: "secondary",
+  default: "primary",
 };
 
 const TOAST_AUTO_CLOSE_BY_TYPE = {
@@ -47,7 +49,6 @@ const toastContainerConfig = {
   draggable: false,
   newestOnTop: true,
   limit: 4,
-  theme: "dark",
   icon: ({ type }) => (
     <span
       aria-hidden="true"
@@ -59,7 +60,7 @@ const toastContainerConfig = {
   toastClassName: ({ type }) =>
     [
       "group relative min-h-0 rounded-2xl border border-outline-variant",
-      "bg-surface-container-high/95 text-on-surface shadow-[0_10px_28px_rgba(0,0,0,0.42)]",
+      "bg-surface-container-high/95 text-on-surface shadow-[0_10px_28px_rgb(var(--palette-black-DEFAULT)/0.42)]",
       "backdrop-blur-md px-4 py-3 pr-10 font-display",
       "before:absolute before:left-0 before:top-0 before:h-full before:w-1 before:rounded-l-2xl",
       TOAST_VARIANT_CLASSES[type] ?? TOAST_VARIANT_CLASSES.default,
@@ -70,7 +71,7 @@ const toastContainerConfig = {
     <button
       type="button"
       onClick={closeToast}
-      className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-white/10 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+      className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-full text-on-surface-variant transition-colors hover:bg-on-surface/10 hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
       aria-label="Cerrar notificacion"
     >
       <span aria-hidden="true" className="material-symbols-outlined text-base">
@@ -93,12 +94,15 @@ const buildAutoToastId = (type, message) => {
 };
 
 export const ToastProvider = ({ children }) => {
+  const { theme } = useTheme();
   const notify = useCallback((type, message, options = {}) => {
     if (!message) return;
 
     const resolvedType = type ?? "default";
     const defaultAutoClose = TOAST_AUTO_CLOSE_BY_TYPE[resolvedType] ?? TOAST_AUTO_CLOSE_BY_TYPE.default;
-    const defaultProgressColor = TOAST_PROGRESS_COLORS[resolvedType] ?? TOAST_PROGRESS_COLORS.default;
+    const progressColorToken =
+      TOAST_PROGRESS_COLOR_TOKENS[resolvedType] ??
+      TOAST_PROGRESS_COLOR_TOKENS.default;
     const {
       dedupe = true,
       toastId: providedToastId,
@@ -117,7 +121,7 @@ export const ToastProvider = ({ children }) => {
       progressStyle: {
         height: 4,
         opacity: 1,
-        background: defaultProgressColor,
+        background: getThemeColor(progressColorToken),
       },
       ...toastOptions,
     };
@@ -177,7 +181,7 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <ToastContainer {...toastContainerConfig} />
+      <ToastContainer {...toastContainerConfig} theme={theme} />
     </ToastContext.Provider>
   );
 };

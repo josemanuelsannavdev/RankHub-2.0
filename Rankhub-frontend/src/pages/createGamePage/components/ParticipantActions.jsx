@@ -5,7 +5,7 @@ function ParticipantActions({ primaryAction, secondaryAction }) {
     <div className="mt-8 grid grid-cols-2 gap-4">
       <button
         type="button"
-        className="flex items-center justify-center gap-2 bg-white/5 border border-white/10 hover:bg-white/10 py-4 rounded-2xl transition-all"
+        className="flex items-center justify-center gap-2 bg-on-surface/5 border border-on-surface/10 hover:bg-on-surface/10 py-4 rounded-2xl transition-all"
         onClick={primaryAction.onClick}
       >
         <span className="material-symbols-outlined text-primary">{primaryAction.icon}</span>
@@ -13,7 +13,7 @@ function ParticipantActions({ primaryAction, secondaryAction }) {
       </button>
       <button
         type="button"
-        className="flex items-center justify-center gap-2 bg-white/5 border border-white/10 hover:bg-white/10 py-4 rounded-2xl transition-all"
+        className="flex items-center justify-center gap-2 bg-on-surface/5 border border-on-surface/10 hover:bg-on-surface/10 py-4 rounded-2xl transition-all"
         onClick={secondaryAction.onClick}
       >
         <span className="material-symbols-outlined text-primary">{secondaryAction.icon}</span>

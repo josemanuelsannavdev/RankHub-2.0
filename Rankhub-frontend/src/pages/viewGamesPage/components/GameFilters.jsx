@@ -39,7 +39,7 @@ const GameFilters = ({
             className={`flex-none px-4 py-2 rounded-full text-xs font-bold transition-colors ${
               activeFilter === option.id
                 ? "bg-primary text-background-dark shadow-sm"
-                : "bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10"
+                : "bg-white dark:bg-on-surface/5 border border-slate-200 dark:border-on-surface/10"
             }`}
           >
             {option.label}
@@ -55,7 +55,7 @@ const GameFilters = ({
           type="text"
           value={searchValue}
           onChange={(e) => onSearchChange(e.target.value)}
-          className="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:ring-primary focus:border-primary"
+          className="w-full pl-10 pr-4 py-3 rounded-xl bg-white dark:bg-on-surface/5 border border-slate-200 dark:border-on-surface/10 text-sm focus:ring-primary focus:border-primary"
           placeholder="Search games by name..."
         />
       </div>

@@ -70,7 +70,7 @@ function BetForm(props) {
             id="bet-player-select"
             value={selectedPlayer?.id}
             onChange={(event) => setSelectedPlayer(playersBet.find((p) => p.id === event.target.value))}
-            className="form-select text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+            className="form-select text-sm text-slate-700 dark:text-slate-300 bg-white dark:bg-on-surface/5 border border-slate-300 dark:border-on-surface/10 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
           >
             <option value="">Select a player</option>
             {playersBet.map((player) => (

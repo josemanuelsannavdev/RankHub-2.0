@@ -1,4 +1,5 @@
-import { CHART_COLORS } from "./chartConfig";
+import { CHART_COLOR_TOKENS } from "./chartConfig";
+import { getThemeColor } from "../../../utils/themeColors";
 
 const getParticipantId = (participant) =>
   participant?.playerId ?? participant?.id;
@@ -19,13 +20,15 @@ const buildPlayerDataset = (player, historicos, colorIndex) => {
     return positionIndex === -1 ? null : positionIndex + 1;
   });
 
-  const color = CHART_COLORS[colorIndex % CHART_COLORS.length];
+  const colorToken =
+    CHART_COLOR_TOKENS[colorIndex % CHART_COLOR_TOKENS.length];
+  const color = getThemeColor(colorToken);
 
   return {
     label: player?.name ?? "Player",
     data: positions,
     borderColor: color,
-    backgroundColor: `${color}20`,
+    backgroundColor: getThemeColor(colorToken, 0.125),
     fill: false,
     borderWidth: 2,
     tension: 0,
@@ -49,4 +52,3 @@ export const buildChartData = (historicos, players) => {
     datasets,
   };
 };
-

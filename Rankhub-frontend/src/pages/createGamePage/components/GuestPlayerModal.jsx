@@ -34,7 +34,7 @@ function GuestPlayerModal({ onClose, onGuestAdded }) {
             type="text"
             value={guestName}
             onChange={(event) => setGuestName(event.target.value)}
-            className="w-full rounded-2xl border border-white/10 bg-white/5 py-3 px-4 text-sm font-semibold text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
+            className="w-full rounded-2xl border border-on-surface/10 bg-on-surface/5 py-3 px-4 text-sm font-semibold text-on-surface placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary/40"
             placeholder="Ej: Paco"
             
           />
@@ -50,7 +50,7 @@ function GuestPlayerModal({ onClose, onGuestAdded }) {
           </button>
           <button
             type="button"
-            className="w-full rounded-xl border border-white/10 bg-white/5 py-3 text-sm font-bold uppercase tracking-wider text-white hover:bg-white/10"
+            className="w-full rounded-xl border border-on-surface/10 bg-on-surface/5 py-3 text-sm font-bold uppercase tracking-wider text-on-surface hover:bg-on-surface/10"
             onClick={onClose}
           >
             Cancel

@@ -22,7 +22,7 @@ function Podium({ podiumPlayers }) {
             onClick={() => navigate(`/playerPage/${second.id}`)}
           />
 
-          <div className="absolute -top-2 -right-2 bg-slate-400 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">
+          <div className="absolute -top-2 -right-2 bg-slate-400 text-on-surface w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">
             2
           </div>
         </div>
@@ -99,15 +99,15 @@ function Podium({ podiumPlayers }) {
             onClick={() => navigate(`/playerPage/${third.id}`)}
           />
 
-          <div className="absolute -top-2 -right-2 bg-amber-700 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">
+          <div className="absolute -top-2 -right-2 bg-amber-700 text-on-surface w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold">
             3
           </div>
         </div>
         <div className="podium-gradient-3 w-full rounded-t-lg flex flex-col items-center justify-start pt-3 shadow-lg">
-          <span className="text-[10px] font-bold uppercase tracking-wider text-white/80">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-on-surface/80">
             Bronze
           </span>
-          <span className="text-white font-bold text-sm mt-1">
+          <span className="text-on-surface font-bold text-sm mt-1">
             {third.points || 0} pts
           </span>
           <span className="text-slate-900 font-bold text-sm mt-1">

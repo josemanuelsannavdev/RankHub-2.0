@@ -21,7 +21,7 @@ const PlayerForm = ({ onClose, onPlayerCreated, playerToEdit }) => {
       <div className="flex-1 overflow-y-auto px-6 py-2 space-y-6">
         <div className="flex flex-col items-center">
           <div className="relative group">
-            <div className="w-32 h-32 rounded-full bg-slate-200 dark:bg-white/10 border-2 border-dashed border-slate-400 dark:border-white/20 flex items-center justify-center overflow-hidden">
+            <div className="w-32 h-32 rounded-full bg-slate-200 dark:bg-on-surface/10 border-2 border-dashed border-slate-400 dark:border-on-surface/20 flex items-center justify-center overflow-hidden">
               {image ? (
                 <img
                   src={image}
@@ -29,7 +29,7 @@ const PlayerForm = ({ onClose, onPlayerCreated, playerToEdit }) => {
                   className="w-full h-full object-cover"
                 />
               ) : (
-                <span className="material-symbols-outlined text-4xl text-slate-400 dark:text-white/40">
+                <span className="material-symbols-outlined text-4xl text-slate-400 dark:text-on-surface/40">
                   person
                 </span>
               )}
