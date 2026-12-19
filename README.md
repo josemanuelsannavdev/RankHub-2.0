@@ -53,7 +53,7 @@ CREATE DATABASE chatsdb;
 CREATE DATABASE betsdb;
 CREATE DATABASE invitationdb;
 ```
-Para crear las tablas hay disponible en una de las carpetas los scripts para generarlas.
+Para crear los esquemas hay disponible en una de las carpetas los scripts para generarlas.
 
 ## Variables de entorno
 
@@ -70,6 +70,7 @@ Algunos servicios leen variables desde `.env` o desde el entorno del sistema. De
 - `JWT_SECRET`
 - `JWT_EXPIRATION_MS`
 - `FRONTEND_OAUTH_CALLBACK_URL`
+- `EUREKA_DEFAULTZONE`
 
 ### ranking-service
 
@@ -77,18 +78,21 @@ Algunos servicios leen variables desde `.env` o desde el entorno del sistema. De
 - `DB_USERNAME`
 - `DB_PASSWORD`
 - `AUTH_SERVICE_URL`
+- `EUREKA_DEFAULTZONE`
 
 ### chat-service
 
 - `DB_URL`
 - `DB_USERNAME`
 - `DB_PASSWORD`
+- `EUREKA_DEFAULTZONE`
 
 ### bets-service
 
 - `DB_URL`
 - `DB_USERNAME`
 - `DB_PASSWORD`
+- `EUREKA_DEFAULTZONE`
 
 ### invitation_service
 
@@ -99,6 +103,10 @@ Algunos servicios leen variables desde `.env` o desde el entorno del sistema. De
 - `RESEND_API_KEY`
 - `RESEND_FROM_EMAIL`
 - `SERVICES_RANKING_URL`
+- `EUREKA_DEFAULTZONE`
+
+### gateway
+
 - `EUREKA_DEFAULTZONE`
 
 ### Frontend

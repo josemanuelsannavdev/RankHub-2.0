@@ -7,9 +7,11 @@ spring:
   application:
     name: ranking-service
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/rankingsdb}
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:tfm1234}
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      schema: ${DB_SCHEMA}
 
   jpa:
     hibernate:
@@ -27,14 +29,14 @@ logging:
 
 services:
   auth:
-    base-url: ${AUTH_SERVICE_URL:http://auth-service:8081}
+    base-url: ${AUTH_SERVICE_URL}
 
 
 eureka:
     client:
         enabled: true
         service-url:
-            defaultZone: http://localhost:8761/eureka
+            defaultZone: ${EUREKA_DEFAULTZONE}
     instance:
         preferIpAddress: true
         hostname: ranking-service

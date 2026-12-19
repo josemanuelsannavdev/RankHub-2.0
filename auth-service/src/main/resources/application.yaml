@@ -2,50 +2,54 @@ server:
   port: 8081
 
 spring:
+  config:
+    import : optional:file:.env
   application:
     name: auth-service
 
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/usersdb}
-    username: ${DB_USERNAME:postgres}
-    password: ${DB_PASSWORD:tfm1234}
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      schema: ${DB_SCHEMA}
 
   jpa:
     hibernate:
       ddl-auto: validate
-    show-sql: ${SPRING_JPA_SHOW_SQL:false}
+    show-sql: ${SPRING_JPA_SHOW_SQL}
     properties:
       hibernate:
-        '[format_sql]': ${SPRING_JPA_FORMAT_SQL:false}
+        '[format_sql]': ${SPRING_JPA_FORMAT_SQL}
 
   security:
     oauth2:
       client:
         registration:
           google:
-            client-id: ${GOOGLE_CLIENT_ID:96425096371-7va5radmmcfqoobfcql3653bblp9f684.apps.googleusercontent.com}
-            client-secret: ${GOOGLE_CLIENT_SECRET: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}
-            redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:8081/login/oauth2/code/{registrationId}}
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            redirect-uri: ${GOOGLE_REDIRECT_URI}
             scope:
               - email
               - profile
 
 jwt:
-  secret: ${JWT_SECRET:r7AzZORXtBbbyTduBIxAqK2x76JK75C0cimql1v8JPQ}
-  expiration-ms: ${JWT_EXPIRATION_MS:3600000}
+  secret: ${JWT_SECRET}
+  expiration-ms: ${JWT_EXPIRATION_MS}
 
-FRONTEND_URL: ${FRONTEND_URL:http://localhost:5173}
+FRONTEND_URL: ${FRONTEND_URL}
 
 app:
   oauth:
-    frontend-callback-url: ${FRONTEND_OAUTH_CALLBACK_URL:http://localhost:5173/oauth/callback}
+    frontend-callback-url: ${FRONTEND_OAUTH_CALLBACK_URL}
 
 
 eureka:
     client:
         enabled: true
         service-url:
-            defaultZone: http://localhost:8761/eureka
+            defaultZone: ${EUREKA_DEFAULTZONE}
     instance:
         preferIpAddress: true
         hostname: auth-service
