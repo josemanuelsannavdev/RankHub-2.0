@@ -6,13 +6,13 @@ const OAuthCallbackPage = () => {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center text-slate-200 text-sm"
+      className="min-h-screen flex items-center justify-center text-slate-200 theme-light:text-on-surface text-sm"
       role="status"
       aria-live="polite"
     >
       <div className="flex items-center gap-3">
         <svg
-          className="w-5 h-5 animate-spin text-slate-200"
+          className="w-5 h-5 animate-spin text-slate-200 theme-light:text-on-surface"
           viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"

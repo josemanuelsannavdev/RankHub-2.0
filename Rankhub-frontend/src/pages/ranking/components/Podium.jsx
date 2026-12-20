@@ -1,5 +1,4 @@
 import PropTypes from "prop-types";
-import "../../../styles/rankingMain/podium.css";
 import { useNavigate } from "react-router-dom";
 import PlayerAvatar from "./PlayerAvatar";
 import { getPlayerRate } from "../utils/playerMetrics";
@@ -27,7 +26,7 @@ function Podium({ podiumPlayers }) {
           </div>
         </div>
 
-        <div className="podium-gradient-2 w-full  rounded-t-lg flex flex-col items-center justify-start pt-3 shadow-lg">
+        <div className="flex w-full flex-col items-center justify-start rounded-t-lg bg-gradient-to-b from-secondary to-secondary-fixed-dim pt-3 shadow-lg">
           <span className="text-[10px] font-bold uppercase tracking-wider text-slate-800">
             Silver
           </span>
@@ -69,7 +68,7 @@ function Podium({ podiumPlayers }) {
             1
           </div>
         </div>
-        <div className="podium-gradient-1 w-full h-36 rounded-t-lg flex flex-col items-center justify-start pt-4 shadow-xl">
+        <div className="flex h-36 w-full flex-col items-center justify-start rounded-t-lg bg-gradient-to-b from-primary to-primary-fixed-dim pt-4 shadow-xl">
           <span className="text-[10px] font-bold uppercase tracking-wider text-background-dark">
             Gold
           </span>
@@ -103,7 +102,7 @@ function Podium({ podiumPlayers }) {
             3
           </div>
         </div>
-        <div className="podium-gradient-3 w-full rounded-t-lg flex flex-col items-center justify-start pt-3 shadow-lg">
+        <div className="flex w-full flex-col items-center justify-start rounded-t-lg bg-gradient-to-b from-tertiary to-[rgb(var(--color-tertiary-dark))] pt-3 shadow-lg">
           <span className="text-[10px] font-bold uppercase tracking-wider text-on-surface/80">
             Bronze
           </span>

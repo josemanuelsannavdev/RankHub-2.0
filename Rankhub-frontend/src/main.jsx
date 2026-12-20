@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import "./styles/index.css";
 
 import Ranking from "./pages/ranking/RankingPage.jsx";
 import RegisterPage from "./pages/register/RegisterPage.jsx";

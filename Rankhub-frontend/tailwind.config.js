@@ -1,6 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 import forms from "@tailwindcss/forms";
 import containerQueries from "@tailwindcss/container-queries";
+import plugin from "tailwindcss/plugin";
 
 const themeColor = (name) => `rgb(var(--color-${name}) / <alpha-value>)`;
 const paletteColor = (palette, shade) =>
@@ -136,5 +137,11 @@ export default {
       },
     },
   },
-  plugins: [forms, containerQueries],
+  plugins: [
+    forms,
+    containerQueries,
+    plugin(({ addVariant }) => {
+      addVariant("theme-light", '[data-theme="light"] &');
+    }),
+  ],
 };

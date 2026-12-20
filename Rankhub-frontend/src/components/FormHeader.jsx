@@ -12,7 +12,7 @@ const FormHeader = ({ title, titleFirstWord, titleSecondWord, subTitle }) => {
     <div className="text-center mb-10">
       
       {/* Icono */}
-      <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-950 border border-primary/30 mb-6 shadow-[0_0_20px_rgb(var(--color-primary)/0.2)]">
+      <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-slate-950 theme-light:bg-surface-container-high border border-primary/30 mb-6 shadow-[0_0_20px_rgb(var(--color-primary)/0.2)]">
         <span
           className="material-symbols-outlined text-primary text-4xl"
           style={{ fontVariationSettings: "'FILL' 1" }}
@@ -23,7 +23,7 @@ const FormHeader = ({ title, titleFirstWord, titleSecondWord, subTitle }) => {
 
       {/* Título */}
       <h1 className="text-4xl font-black tracking-tighter text-on-surface uppercase mb-2">
-        {computedFirst} <span className="text-primary neon-glow">{computedSecond}</span>
+        {computedFirst} <span className="text-primary [text-shadow:0_0_10px_rgb(var(--color-primary)/0.4)]">{computedSecond}</span>
       </h1>
 
       {/* Subtítulo */}

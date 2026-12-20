@@ -58,7 +58,7 @@ const { positionChartModel } = useGamePageCharts({
           <>
             {/* Page Title */}
             <header className="mb-10">
-              <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter neon-glow-text">
+              <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter [text-shadow:0_0_10px_rgb(var(--color-primary)/0.4)]">
                 {game.name || "Game"}
               </h1>
 

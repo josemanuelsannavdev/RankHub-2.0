@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 
 const LoginRegisterCard = ({ children, optionalTitle, onGoogleLogin }) => {
   return (
-    <div className="bg-slate-950/60 backdrop-blur-xl border border-on-surface/5 p-8 rounded-3xl shadow-2xl neon-border">
+    <div className="bg-slate-950 theme-light:bg-surface-container-high/60 backdrop-blur-xl border border-on-surface/5 p-8 rounded-3xl shadow-2xl">
       
       {/* Formulario */}
       {children}

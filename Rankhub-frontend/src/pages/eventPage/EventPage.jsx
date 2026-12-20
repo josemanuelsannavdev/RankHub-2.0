@@ -85,7 +85,7 @@ function EventPage() {
         <section className="mt-6 space-y-4">
           <div className="flex items-center gap-3 px-1">
             <div className="w-4 h-8 bg-primary  rounded-full"></div>
-            <h2 className="text-xl font-black uppercase tracking-widest text-primary neon-glow-blue">
+            <h2 className="text-xl font-black uppercase tracking-widest text-primary [text-shadow:0_0_12px_rgb(var(--color-info)/0.8)]">
               BETS
             </h2>
           </div>

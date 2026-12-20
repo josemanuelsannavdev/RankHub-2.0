@@ -11,7 +11,7 @@ function PlayerAvatar({ player, sizeClassName, borderClassName, onClick }) {
     />
   ) : (
     <div
-      className={`${sizeClassName} bg-slate-700 rounded-full flex items-center justify-center border-4 border-dashed ${borderClassName}`}
+      className={`${sizeClassName} bg-slate-700 theme-light:bg-surface-container-high rounded-full flex items-center justify-center border-4 border-dashed ${borderClassName}`}
     >
       <span className="material-symbols-outlined text-sm text-slate-400">
         person

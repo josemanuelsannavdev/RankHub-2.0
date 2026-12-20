@@ -1,4 +1,3 @@
-import "../../styles/index.css";
 import Header from "../../components/Header";
 import Podium from "./components/Podium";
 import RankingList from "./components/RankingList";

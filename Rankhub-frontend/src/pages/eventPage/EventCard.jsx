@@ -56,7 +56,7 @@ function EventCard({ event }) {
         <section className="space-y-4">
           <div className="flex items-center gap-3 px-1">
             <div className="w-4 h-8 bg-blue-500 shadow-[0_0_12px_rgb(var(--color-info)/0.8)] rounded-full"></div>
-            <h2 className="text-xl font-black uppercase tracking-widest text-blue-400 neon-glow-blue">
+            <h2 className="text-xl font-black uppercase tracking-widest text-blue-400 [text-shadow:0_0_12px_rgb(var(--color-info)/0.8)]">
               BLUE SIDE
             </h2>
           </div>
@@ -79,7 +79,7 @@ function EventCard({ event }) {
         <section className="space-y-4">
           <div className="flex items-center  gap-3 px-1">
              <div className="w-4 h-8 bg-red-600 shadow-[0_0_12px_rgb(var(--color-loser)/0.8)] rounded-full"></div>
-            <h2 className="text-xl font-black uppercase tracking-widest text-red-500 neon-glow-red">
+            <h2 className="text-xl font-black uppercase tracking-widest text-red-500 [text-shadow:0_0_12px_rgb(var(--color-loser)/0.8)]">
               RED SIDE
             </h2>
            

@@ -15,7 +15,7 @@ const DuelSection = ({ duelModel }) => {
       {/* Duelos Stats */}
       <div className="grid grid-cols-3 gap-4 mb-6">
         {/* Total Duelos */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
+        <div className="bg-slate-800 theme-light:bg-surface-container-high/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
           <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
             Total Duels
           </p>
@@ -23,7 +23,7 @@ const DuelSection = ({ duelModel }) => {
         </div>
 
         {/* Duelos Ganados */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
+        <div className="bg-slate-800 theme-light:bg-surface-container-high/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
           <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
             Won
           </p>
@@ -33,7 +33,7 @@ const DuelSection = ({ duelModel }) => {
         </div>
 
         {/* Duelos Perdidos */}
-        <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
+        <div className="bg-slate-800 theme-light:bg-surface-container-high/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
           <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
             Lost
           </p>
@@ -42,7 +42,7 @@ const DuelSection = ({ duelModel }) => {
       </div>
 
       {/* Duelos Chart */}
-      <div className="bg-slate-800/30 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm">
+      <div className="bg-slate-800 theme-light:bg-surface-container-high/30 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm">
         <div className="h-80">
           <BarChart data={duelModel.data} options={duelModel.options} />
         </div>

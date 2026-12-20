@@ -66,12 +66,12 @@ function PlayerPage() {
           <>
             {/* Page Title */}
             <header className="mb-10">
-              <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter neon-glow-text">
+              <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter [text-shadow:0_0_10px_rgb(var(--color-primary)/0.4)]">
                 {player.name || "Player"}
 
                 {roleAdminSubadmin && (
                   <button
-                    className={`transition-colors p-2 rounded-lg text-zinc-500 justify-self-end hover:text-zinc-700 active:bg-zinc-700/10 ml-4`}
+                    className={`transition-colors p-2 rounded-lg text-zinc-500 justify-self-end hover:text-zinc-700 active:bg-zinc-700 theme-light:bg-surface-container-high/10 ml-4`}
                     onClick={openOptions}
                   >
                     <span className="material-symbols-outlined">more_vert</span>

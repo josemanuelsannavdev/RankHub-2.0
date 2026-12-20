@@ -50,7 +50,7 @@ const RankingMembersPage = () => {
 
       <main className="pt-24 px-6 max-w-4xl mx-auto">
         <header className="mb-10 space-y-3">
-          <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter neon-glow-text">
+          <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter [text-shadow:0_0_10px_rgb(var(--color-primary)/0.4)]">
             RANKING MEMBERS
           </h1>
           <div className="h-1 w-20 bg-primary rounded-full"></div>

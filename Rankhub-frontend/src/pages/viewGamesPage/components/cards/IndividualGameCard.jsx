@@ -57,7 +57,7 @@ const IndividualGameCard = ({
                         : "rgb(var(--palette-slate-300))",
                     }}
                   ></div>) : (
-                    <div className="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center border-2 border-dashed border-slate-500 ">
+                    <div className="w-6 h-6 rounded-full bg-slate-700 theme-light:bg-surface-container-high flex items-center justify-center border-2 border-dashed border-slate-500 ">
                       <span className="material-symbols-outlined text-sm text-slate-400 ">
                         person
                       </span>

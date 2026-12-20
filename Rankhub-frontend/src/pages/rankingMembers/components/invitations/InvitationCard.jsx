@@ -16,13 +16,13 @@ const InvitationCard = ({ invitation, onClickCancel }) => {
           <div
             className={`flex h-12 w-12 items-center justify-center rounded-lg border bg-surface-container-high `}
           >
-            <span className={`material-symbols-outlined text-slate-300`}>
+            <span className={`material-symbols-outlined text-slate-300 theme-light:text-on-surface`}>
               email
             </span>
           </div>
 
           <div className="min-w-0">
-            <h3 className={`truncate text-lg font-bold transition-colors group-hover:text-slate-300`}>
+            <h3 className={`truncate text-lg font-bold transition-colors group-hover:text-slate-300 theme-light:text-on-surface`}>
               {invitation.email || invitation.name || "Invitation"}
             </h3>
             <p className="truncate text-[10px] font-medium uppercase tracking-widest text-on-surface-variant">

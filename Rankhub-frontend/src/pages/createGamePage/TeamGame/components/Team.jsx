@@ -6,7 +6,7 @@ const getPositionBadgeClassName = (position) => {
   }
 
   if (position === 2) {
-    return "bg-slate-300/20 text-slate-300 border border-slate-300/35";
+    return "bg-slate-300/20 text-slate-300 theme-light:text-on-surface border border-slate-300/35";
   }
 
   if (position === 3) {

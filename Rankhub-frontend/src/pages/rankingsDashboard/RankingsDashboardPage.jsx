@@ -21,7 +21,7 @@ const ROLE_TAB_CONFIG = {
     badgeText: "SECTION",
     badgeClassName: "bg-slate-300/20 text-slate-300 border border-slate-300/35",
     variant: "subadmin",
-    buttonClassName: "data-[active=true]:bg-slate-300/20 data-[active=true]:text-slate-200 data-[active=true]:border-slate-300/40",
+    buttonClassName: "data-[active=true]:bg-slate-300/20 data-[active=true]:text-slate-200 theme-light:text-on-surface data-[active=true]:border-slate-300/40",
   },
   guest: {
     title: "GUEST",
@@ -86,7 +86,7 @@ function MainPage() {
       {/*  Main Content */}
       <main className="pt-24 px-6 max-w-4xl mx-auto">
         <header className="mb-10">
-          <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter neon-glow-text">
+          <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tighter [text-shadow:0_0_10px_rgb(var(--color-primary)/0.4)]">
             YOUR RANKINGS
           </h1>
           <div className="h-1 w-20 bg-primary mt-4 rounded-full"></div>

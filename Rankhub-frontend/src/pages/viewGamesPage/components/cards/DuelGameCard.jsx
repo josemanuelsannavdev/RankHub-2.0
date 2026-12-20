@@ -63,7 +63,7 @@ const DuelGameCard = ({
                 }}
               ></div>
             ) : (
-              <div className="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center border-2 border-dashed border-slate-500 ">
+              <div className="w-12 h-12 rounded-full bg-slate-700 theme-light:bg-surface-container-high flex items-center justify-center border-2 border-dashed border-slate-500 ">
                 <span className="material-symbols-outlined text-sm text-slate-400 ">
                   person
                 </span>
@@ -90,7 +90,7 @@ const DuelGameCard = ({
                 }}
               ></div>
             ) : (
-              <div className="w-12 h-12 rounded-full bg-slate-700 flex items-center justify-center border-2 border-dashed border-slate-500 ">
+              <div className="w-12 h-12 rounded-full bg-slate-700 theme-light:bg-surface-container-high flex items-center justify-center border-2 border-dashed border-slate-500 ">
                 <span className="material-symbols-outlined text-sm text-slate-400 ">
                   person
                 </span>

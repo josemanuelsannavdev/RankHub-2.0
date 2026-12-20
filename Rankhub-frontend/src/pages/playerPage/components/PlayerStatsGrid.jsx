@@ -4,7 +4,7 @@ const PlayerStatsGrid = ({ player }) => {
   return (
     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
       {/* Games Played */}
-      <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
+      <div className="bg-slate-800 theme-light:bg-surface-container-high/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
           Games Played
         </p>
@@ -14,7 +14,7 @@ const PlayerStatsGrid = ({ player }) => {
       </div>
 
       {/* Win Rate */}
-      <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm col-span-2 md:col-span-1">
+      <div className="bg-slate-800 theme-light:bg-surface-container-high/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm col-span-2 md:col-span-1">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
           First
         </p>
@@ -24,7 +24,7 @@ const PlayerStatsGrid = ({ player }) => {
       </div>
       
       {/* Games Lost */}
-      <div className="bg-slate-800/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
+      <div className="bg-slate-800 theme-light:bg-surface-container-high/40 border border-slate-700/50 rounded-xl p-4 backdrop-blur-sm">
         <p className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">
           Last
         </p>

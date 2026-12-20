@@ -20,10 +20,10 @@ const variantStyles = {
   subadmin: {
     cardHoverBorder: "hover:border-slate-300/40",
     accentBar: "group-hover:bg-slate-300",
-    iconText: "text-slate-300",
+    iconText: "text-slate-300 theme-light:text-on-surface",
     iconBorder: "border-slate-300/20",
-    titleHover: "group-hover:text-slate-300",
-    buttonHover: "hover:text-slate-300 active:bg-slate-300/10",
+    titleHover: "group-hover:text-slate-300 theme-light:text-on-surface",
+    buttonHover: "hover:text-slate-300 theme-light:text-on-surface active:bg-slate-300/10",
   },
 };
 

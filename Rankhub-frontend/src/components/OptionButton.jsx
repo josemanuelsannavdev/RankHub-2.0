@@ -16,7 +16,7 @@ const OptionButton = ({ text, important,icon,onClick }) => {
       </span>
 
       <span
-        className={`text-sm font-medium text-zinc-300 ${hoverText} font-lexend uppercase tracking-wider`}
+        className={`text-sm font-medium text-zinc-300 theme-light:text-on-surface ${hoverText} font-lexend uppercase tracking-wider`}
       >
         {text}
       </span>

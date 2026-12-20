@@ -8,7 +8,7 @@ const PointsDistributionSection = ({ chartModel }) => {
         Points Distribution
       </h2>
 
-      <div className="bg-slate-800/30 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm">
+      <div className="bg-slate-800 theme-light:bg-surface-container-high/30 border border-slate-700/50 rounded-2xl p-6 backdrop-blur-sm">
         <div className="h-80">
           <BarChart data={chartModel.data} options={chartModel.options} />
         </div>

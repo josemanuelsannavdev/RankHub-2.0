@@ -14,7 +14,7 @@ const ROLE_TAB_CONFIG = {
     badgeClassName: "bg-slate-300/20 text-slate-300 border border-slate-300/35",
     variant: "subadmin",
     buttonClassName:
-      "data-[active=true]:bg-slate-300/20 data-[active=true]:text-slate-200 data-[active=true]:border-slate-300/40",
+      "data-[active=true]:bg-slate-300/20 data-[active=true]:text-slate-200 theme-light:text-on-surface data-[active=true]:border-slate-300/40",
   },
   guest: {
     title: "GUEST",
