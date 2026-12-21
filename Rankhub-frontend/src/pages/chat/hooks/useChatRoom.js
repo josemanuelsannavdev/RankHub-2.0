@@ -4,13 +4,6 @@ import { getChat } from "../../../services/chatApi";
 import { getSessionEmail } from "../../../services/session";
 import {useRanking} from "../../../context/RankingContext";
 const CHAT_WS_URL = import.meta.env.VITE_CHAT_WS_URL;
-const DEFAULT_SUBSCRIPTION = "/topic/chat/";
-const DEFAULT_DESTINATION = "/app/envio";
-
-
-
-
-
 const normalizeIncomingMessage = (rawMessage) => {
   if (!rawMessage || typeof rawMessage !== "object") {
     return null;
@@ -55,27 +48,52 @@ const useChatRoom = () => {
   }, []);
 
   useEffect(() => {
-     
+    if (!currentRanking?.id) {
+      setChatData(null);
+      setMessages([]);
+      return;
+    }
+
+    setChatData(null);
+    setMessages([]);
+    let isActive = true;
     const fetchChatData = async () => {
       try {
         const chatResponse = await getChat(currentRanking.id);
-      
-        setChatData(chatResponse.data);
+        const chat = chatResponse?.data;
+        if (!chat?.id) {
+          throw new Error("No se pudo obtener la sala de chat.");
+        }
+        if (!isActive) return;
+
+        setChatData(chat);
         setMessages(
-          (chatResponse.data.messages || [])
+          (chat.messages || [])
             .map(normalizeIncomingMessage)
             .filter(Boolean),
         );
       } catch (error) {
+        if (!isActive) return;
+        setChatData(null);
+        setMessages([]);
         console.error("Error fetching chat data:", error);
       }
     };
 
-    fetchChatData();
-  }, [userName]);
+    void fetchChatData();
+    return () => {
+      isActive = false;
+    };
+  }, [currentRanking?.id]);
 
 
   useEffect(() => {
+    if (!chatData?.id) {
+      setClient(null);
+      setConnectionStatus("disconnected");
+      return;
+    }
+
     let isActive = true;
 
     const stompClient = new Client({
@@ -120,14 +138,14 @@ const useChatRoom = () => {
       isActive = false;
       stompClient.deactivate();
     };
-  }, [chatData]);
+  }, [chatData?.id, handleIncomingMessage]);
 
   const sendMessage = useCallback(
     (content) => {
       const normalizedContent = content.trim();
       const normalizedName = userName.trim() ;
       
-      if (!normalizedContent || !client?.connected) {
+      if (!normalizedContent || !chatData?.id || !client?.connected) {
         return false;
       }
         
@@ -142,7 +160,7 @@ const useChatRoom = () => {
 
       return true;
     },
-    [userName, client],
+    [userName, client, chatData?.id],
   );
 
   return {

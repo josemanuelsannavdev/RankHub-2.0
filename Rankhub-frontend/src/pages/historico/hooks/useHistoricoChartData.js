@@ -38,9 +38,10 @@ const useHistoricoChartData = () => {
         }),
         getMyPlayers(rankingId),
       ]);
-
+      
       setHistoricos(Array.isArray(historicosResponse.data) ? historicosResponse.data : []);
       setPlayers(Array.isArray(playersResponse.data) ? playersResponse.data : []);
+      
     } catch (requestError) {
       setError(requestError);
       setHistoricos([]);
