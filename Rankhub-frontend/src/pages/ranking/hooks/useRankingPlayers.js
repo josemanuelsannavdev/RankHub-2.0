@@ -51,7 +51,25 @@ export const useRankingPlayers = () => {
   }, [navigate, rankingId, showError]);
 
   const sortedPlayers = useMemo(
-    () => players.toSorted((a, b) => (b.points || 0) - (a.points || 0)),
+    () =>
+      players.toSorted((a, b) => {
+        const pointsDifference = (b.points || 0) - (a.points || 0);
+        if (pointsDifference !== 0) {
+          return pointsDifference;
+        }
+
+        const aGamesPlayed = a.gamesPlayed || 0;
+        const bGamesPlayed = b.gamesPlayed || 0;
+        const aWinRate = aGamesPlayed > 0 ? (a.gamesWon || 0) / aGamesPlayed : 0;
+        const bWinRate = bGamesPlayed > 0 ? (b.gamesWon || 0) / bGamesPlayed : 0;
+        if (aWinRate !== bWinRate) {
+          return bWinRate - aWinRate;
+        }
+
+        const aLoseRate = aGamesPlayed > 0 ? (a.gamesLost || 0) / aGamesPlayed : 0;
+        const bLoseRate = bGamesPlayed > 0 ? (b.gamesLost || 0) / bGamesPlayed : 0;
+        return aLoseRate - bLoseRate;
+      }),
     [players],
   );
 
