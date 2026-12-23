@@ -6,18 +6,14 @@ const getParticipantId = (participant) =>
 
 const buildPlayerDataset = (player, historicos, colorIndex) => {
   const positions = historicos.map((historico) => {
-    const sortedPlayers = Array.isArray(historico.players)
-      ? historico.players.toSorted(
-          (a, b) => (b.totalPoints ?? 0) - (a.totalPoints ?? 0),
+    const participant = Array.isArray(historico.players)
+      ? historico.players.find(
+          (participant) =>
+            String(getParticipantId(participant)) === String(player?.id),
         )
-      : [];
+      : undefined;
 
-    const positionIndex = sortedPlayers.findIndex(
-      (participant) =>
-        String(getParticipantId(participant)) === String(player?.id),
-    );
-
-    return positionIndex === -1 ? null : positionIndex + 1;
+    return participant?.posicion ?? null;
   });
 
   const colorToken =
