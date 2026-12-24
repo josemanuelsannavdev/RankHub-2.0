@@ -39,7 +39,6 @@ export const useIndividualGameForm = (onFormDataChange) => {
       );
       return [...withoutDuplicate, normalizedPlayer];
     });
-    setModalPlayerOpen(false);
   }, []);
 
   const handleClickAddGuest = useCallback(() => {

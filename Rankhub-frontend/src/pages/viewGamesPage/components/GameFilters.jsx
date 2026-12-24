@@ -8,6 +8,8 @@ import PropTypes from "prop-types";
 const GameFilters = ({
   activeFilter,
   onFilterChange,
+  dateSortOrder,
+  onDateSortToggle,
   searchValue,
   onSearchChange,
   onClearFilters,
@@ -45,6 +47,17 @@ const GameFilters = ({
             {option.label}
           </button>
         ))}
+        <button
+          type="button"
+          onClick={onDateSortToggle}
+          aria-label={`Sort by date: ${dateSortOrder === "newest" ? "newest first" : "oldest first"}`}
+          className="flex-none px-4 py-2 rounded-full text-xs font-bold transition-colors bg-white dark:bg-on-surface/5 border border-slate-200 dark:border-on-surface/10"
+        >
+          <span className="material-symbols-outlined align-middle text-sm mr-1">
+            {dateSortOrder === "newest" ? "south" : "north"}
+          </span>
+          {dateSortOrder === "newest" ? "Newest first" : "Oldest first"}
+        </button>
       </div>
 
       <div className="relative">
@@ -66,6 +79,8 @@ const GameFilters = ({
 GameFilters.propTypes = {
   activeFilter: PropTypes.string.isRequired,
   onFilterChange: PropTypes.func.isRequired,
+  dateSortOrder: PropTypes.oneOf(["newest", "oldest"]).isRequired,
+  onDateSortToggle: PropTypes.func.isRequired,
   searchValue: PropTypes.string.isRequired,
   onSearchChange: PropTypes.func.isRequired,
   onClearFilters: PropTypes.func.isRequired,

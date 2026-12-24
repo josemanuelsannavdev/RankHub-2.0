@@ -12,6 +12,8 @@ const ViewGamePage = () => {
     setActiveTab,
     activeFilter,
     setActiveFilter,
+    dateSortOrder,
+    toggleDateSortOrder,
     searchValue,
     setSearchValue,
     games: filteredGames,
@@ -36,12 +38,16 @@ const ViewGamePage = () => {
           <GameFilters
             activeFilter={activeFilter}
             onFilterChange={setActiveFilter}
+            dateSortOrder={dateSortOrder}
+            onDateSortToggle={toggleDateSortOrder}
             searchValue={searchValue}
             onSearchChange={setSearchValue}
             onClearFilters={clearFilters}
           />
         ) : (
           <DuelFilters
+            dateSortOrder={dateSortOrder}
+            onDateSortToggle={toggleDateSortOrder}
             searchValue={searchValue}
             onSearchChange={setSearchValue}
             onClearFilters={clearFilters}

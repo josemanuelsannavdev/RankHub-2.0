@@ -14,6 +14,7 @@ const initialFilters = {
   activeTab: "games",
   activeFilter: "all",
   searchValue: "",
+  dateSortOrder: "newest",
 };
 
 export const useViewGamesPage = () => {
@@ -24,6 +25,7 @@ export const useViewGamesPage = () => {
   const [activeTab, setActiveTab] = useState(initialFilters.activeTab);
   const [activeFilter, setActiveFilter] = useState(initialFilters.activeFilter);
   const [searchValue, setSearchValue] = useState(initialFilters.searchValue);
+  const [dateSortOrder, setDateSortOrder] = useState(initialFilters.dateSortOrder);
 
   const [games, setGames] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -78,20 +80,36 @@ export const useViewGamesPage = () => {
     const allowedTypes = allowedTypesByTab[activeTab] ?? allowedTypesByTab.games;
     const normalizedSearchValue = searchValue.trim().toLowerCase();
 
-    return normalizedGames.filter((game) => {
-      const matchesTab = allowedTypes.includes(game.type);
-      const matchesFilter =
-        activeTab !== "games" ||
-        activeFilter === "all" ||
-        (activeFilter === "INDIVIDUAL_GAME" && game.type === "INDIVIDUAL_GAME") ||
-        (activeFilter === "TEAM_GAME" && game.type === "TEAM_GAME");
-      const matchesSearch = (game.name ?? "")
-        .toLowerCase()
-        .includes(normalizedSearchValue);
+    const sortDirection = dateSortOrder === "oldest" ? 1 : -1;
 
-      return matchesTab && matchesFilter && matchesSearch;
-    });
-  }, [activeFilter, activeTab, normalizedGames, searchValue]);
+    return normalizedGames
+      .filter((game) => {
+        const matchesTab = allowedTypes.includes(game.type);
+        const matchesFilter =
+          activeTab !== "games" ||
+          activeFilter === "all" ||
+          (activeFilter === "INDIVIDUAL_GAME" && game.type === "INDIVIDUAL_GAME") ||
+          (activeFilter === "TEAM_GAME" && game.type === "TEAM_GAME");
+        const matchesSearch = (game.name ?? "")
+          .toLowerCase()
+          .includes(normalizedSearchValue);
+
+        return matchesTab && matchesFilter && matchesSearch;
+      })
+      .sort((gameA, gameB) => {
+        const dateA = gameA.dateTimestamp;
+        const dateB = gameB.dateTimestamp;
+        const hasDateA = Number.isFinite(dateA);
+        const hasDateB = Number.isFinite(dateB);
+
+        if (!hasDateA || !hasDateB) {
+          if (hasDateA === hasDateB) return 0;
+          return hasDateA ? -1 : 1;
+        }
+
+        return (dateA - dateB) * sortDirection;
+      });
+  }, [activeFilter, activeTab, dateSortOrder, normalizedGames, searchValue]);
 
   const selectedGame = useMemo(
     () => normalizedGames.find((game) => game.id === selectedGameId) ?? null,
@@ -101,6 +119,7 @@ export const useViewGamesPage = () => {
   const clearFilters = useCallback(() => {
     setActiveFilter(initialFilters.activeFilter);
     setSearchValue(initialFilters.searchValue);
+    setDateSortOrder(initialFilters.dateSortOrder);
   }, []);
 
   const handleMenuClick = useCallback((gameId) => {
@@ -148,6 +167,11 @@ export const useViewGamesPage = () => {
     setActiveTab,
     activeFilter,
     setActiveFilter,
+    dateSortOrder,
+    toggleDateSortOrder: () =>
+      setDateSortOrder((currentOrder) =>
+        currentOrder === "newest" ? "oldest" : "newest",
+      ),
     searchValue,
     setSearchValue,
     games: filteredGames,

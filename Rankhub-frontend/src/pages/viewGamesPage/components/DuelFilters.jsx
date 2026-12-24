@@ -1,7 +1,13 @@
 import React from "react";
 import PropTypes from "prop-types";
 
-const DuelFilters = ({ searchValue, onSearchChange, onClearFilters }) => {
+const DuelFilters = ({
+  dateSortOrder,
+  onDateSortToggle,
+  searchValue,
+  onSearchChange,
+  onClearFilters,
+}) => {
   return (
     <section className="py-6 space-y-3">
       <div className="flex items-center justify-between">
@@ -18,6 +24,18 @@ const DuelFilters = ({ searchValue, onSearchChange, onClearFilters }) => {
           {"Clear Filters"}
         </button>
       </div>
+
+      <button
+        type="button"
+        onClick={onDateSortToggle}
+        aria-label={`Sort by date: ${dateSortOrder === "newest" ? "newest first" : "oldest first"}`}
+        className="px-4 py-2 rounded-full text-xs font-bold transition-colors bg-white dark:bg-on-surface/5 border border-slate-200 dark:border-on-surface/10"
+      >
+        <span className="material-symbols-outlined align-middle text-sm mr-1">
+          {dateSortOrder === "newest" ? "south" : "north"}
+        </span>
+        {dateSortOrder === "newest" ? "Newest first" : "Oldest first"}
+      </button>
 
       <div className="relative">
         <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">
@@ -36,6 +54,8 @@ const DuelFilters = ({ searchValue, onSearchChange, onClearFilters }) => {
 };
 
 DuelFilters.propTypes = {
+  dateSortOrder: PropTypes.oneOf(["newest", "oldest"]).isRequired,
+  onDateSortToggle: PropTypes.func.isRequired,
   searchValue: PropTypes.string.isRequired,
   onSearchChange: PropTypes.func.isRequired,
   onClearFilters: PropTypes.func.isRequired,

@@ -12,7 +12,7 @@ function RankingList({ restPlayers }) {
       {/* header */}
       <div className="flex items-center justify-between mb-4">
         <h2 className="text-lg font-bold">
-          Standings of {currentRanking?.name || ""}
+          Standings of <span className="text-primary">{currentRanking?.name || ""}</span>
         </h2>
         
       </div>

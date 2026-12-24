@@ -13,7 +13,7 @@ const buildPlayerDataset = (player, historicos, colorIndex) => {
         )
       : undefined;
 
-    return participant?.posicion ?? null;
+    return participant?.position ?? null;
   });
 
   const colorToken =

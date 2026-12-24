@@ -30,11 +30,14 @@ export const normalizePlayer = (player) => {
 export const normalizeGame = (game) => {
   const { date, time } = splitGameDateTime(game?.date);
   const duelData = game?.participants ?? game?.duel ?? game?.result ?? {};
+  const dateTimestamp =
+    typeof game?.date === "string" ? Date.parse(game.date) : Number.NaN;
 
   return {
     ...game,
     date,
     time,
+    dateTimestamp,
     winner: normalizePlayer(
       duelData.winner ?? game?.winner ?? game?.winnerPlayer ?? game?.winnerParticipant,
     ),

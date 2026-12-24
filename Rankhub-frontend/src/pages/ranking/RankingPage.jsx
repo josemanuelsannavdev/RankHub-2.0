@@ -45,7 +45,7 @@ function RankingPage() {
     navigate("/viewEventsPage");
   }
   return (
-    <div className="bg-background-light dark:bg-background-dark min-h-screen text-slate-900 dark:text-on-surface">
+    <div className="bg-background-light dark:bg-background-dark min-h-screen pb-32 text-slate-900 dark:text-on-surface">
       <Header title={rankingTitle} />
       {loading ? (
         <div className="flex items-center justify-center mt-20">
