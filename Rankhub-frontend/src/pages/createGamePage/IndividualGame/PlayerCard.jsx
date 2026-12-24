@@ -11,6 +11,7 @@ function PlayerCard({
   canMoveUp,
   canMoveDown,
   position,
+  showPoints,
 }) {
   return (
     <div className="flex items-center gap-3 bg-on-surface/5 border border-on-surface/10 p-3 rounded-2xl">
@@ -28,11 +29,9 @@ function PlayerCard({
 
       <div className="flex-1 min-w-0">
         <p className="font-bold truncate text-sm">{name}</p>
-        <p
-          className={`text-[10px] font-medium `}
-        >
-          {points} points
-        </p>
+        {showPoints && (
+          <p className="text-[10px] font-medium">{points} points</p>
+        )}
       </div>
 
       <div className="flex items-center gap-1">
@@ -66,7 +65,7 @@ function PlayerCard({
 
 PlayerCard.propTypes = {
   name: PropTypes.string.isRequired,
-  points: PropTypes.number.isRequired,
+  points: PropTypes.number,
   avatarUrl: PropTypes.string,
   highlighted: PropTypes.bool,
   onMoveUp: PropTypes.func,
@@ -75,9 +74,11 @@ PlayerCard.propTypes = {
   canMoveUp: PropTypes.bool,
   canMoveDown: PropTypes.bool,
   position: PropTypes.number.isRequired,
+  showPoints: PropTypes.bool,
 };
 
 PlayerCard.defaultProps = {
+  points: 0,
   avatarUrl: '',
   highlighted: false,
   onMoveUp: undefined,
@@ -85,6 +86,7 @@ PlayerCard.defaultProps = {
   onDelete: undefined,
   canMoveUp: true,
   canMoveDown: true,
+  showPoints: true,
 };
 
 export default PlayerCard;
