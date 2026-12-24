@@ -20,6 +20,14 @@ export const createGameName = (gameData) => {
     queryParams: {},});
 };
 
+export const updateGameName = (gameNameId, gameData) => {
+  return gatewayApi.post(`/ranking-service/gameName/${gameNameId}`, {
+    targetMethod: "PUT",
+    body: gameData,
+    queryParams: {},
+  });
+};
+
 
 export const createIndividualGame = (gameData) => {
   return gatewayApi.post(`/ranking-service/game/individual`, {

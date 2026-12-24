@@ -1,10 +1,18 @@
 import { useCallback, useState } from "react";
 import { useRanking } from "../../../context/RankingContext";
 import { useToast } from "../../../context/ToastContext";
-import { createGameName } from "../../../services/gameApi";
+import { getUserMessageFromApiError } from "../../../services/apiError";
+import { createGameName, updateGameName } from "../../../services/gameApi";
 
-export const useGameName = (onClose, onGameNameCreated) => {
-  const [name, setName] = useState("");
+export const useGameName = (
+  onClose,
+  onGameNameCreated,
+  gameName,
+  onGameNameUpdated,
+) => {
+  const gameNameId = gameName?.id;
+  const isEditMode = gameNameId != null;
+  const [name, setName] = useState(gameName?.name ?? "");
   const { currentRanking } = useRanking();
   const {
     success: showSuccess,
@@ -17,30 +25,40 @@ export const useGameName = (onClose, onGameNameCreated) => {
       e.preventDefault();
 
       if (!name.trim()) {
-        showWarning("Por favor, completa todos los campos.");
+        showWarning("Please complete all fields.");
         return;
       }
 
       try {
-        const newGame = await createGameName({
-          name: name.trim(),
-          rankingId: currentRanking?.id,
-        });
-
-        showSuccess("Nombre del juego creado exitosamente.");
-
-        if (onGameNameCreated) {
-          onGameNameCreated(newGame.data);
+        if (isEditMode) {
+          await updateGameName(gameNameId, { name: name.trim() });
+          onGameNameUpdated?.({ id: gameNameId, name: name.trim() });
+          showSuccess("Game name updated successfully.");
+        } else {
+          const newGame = await createGameName({
+            name: name.trim(),
+            rankingId: currentRanking?.id,
+          });
+          onGameNameCreated?.(newGame.data);
+          showSuccess("Game name created successfully.");
         }
 
-        setName("");
-
-        if (onClose) {
-          onClose();
-        }
-      } catch (error) {
-        console.error("Error al añadir nombre del juego:", error);
-        showError("Error al añadir el juego. Intenta nuevamente.");
+        onClose();
+      } catch (requestError) {
+        console.error(
+          isEditMode
+            ? "Error al editar el nombre del juego:"
+            : "Error al añadir nombre del juego:",
+          requestError,
+        );
+        showError(
+          getUserMessageFromApiError(
+            requestError,
+            isEditMode
+              ? "No se pudo actualizar el nombre del juego."
+              : "Error al añadir el juego. Intenta nuevamente.",
+          ),
+        );
       }
     },
     [
@@ -48,6 +66,9 @@ export const useGameName = (onClose, onGameNameCreated) => {
       currentRanking?.id,
       onClose,
       onGameNameCreated,
+      gameNameId,
+      isEditMode,
+      onGameNameUpdated,
       showError,
       showSuccess,
       showWarning,

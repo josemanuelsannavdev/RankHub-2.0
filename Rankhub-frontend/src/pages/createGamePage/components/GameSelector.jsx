@@ -7,11 +7,16 @@ function GameSelector({ options, value, onGameChange }) {
     visibleGameNames,
     isLoading,
     modalGameNameOpen,
+    modalEditGameNameOpen,
     selectedGameName,
+    selectedGameRecord,
     handleClickAddGame,
     handleCloseModal,
+    handleOpenEditModal,
+    handleCloseEditModal,
     handleGameChange,
     handleGameNameCreated,
+    handleGameNameUpdated,
   } = useGameSelector(options, value, onGameChange);
 
   return (
@@ -46,8 +51,12 @@ function GameSelector({ options, value, onGameChange }) {
             )}
             {!isLoading &&
               visibleGameNames.map((option) => (
-                <option key={option} className="bg-background-dark text-on-surface">
-                  {option}
+                <option
+                  key={option.id ?? option.name}
+                  value={option.name}
+                  className="bg-background-dark text-on-surface"
+                >
+                  {option.name}
                 </option>
               ))}
           </select>
@@ -61,14 +70,35 @@ function GameSelector({ options, value, onGameChange }) {
             add_circle
           </span>
         </button>
-
-        {modalGameNameOpen && (
-          <GameNameFormModal
-            onClose={handleCloseModal}
-            onGameNameCreated={handleGameNameCreated}
-          />
-        )}
+        <button
+          type="button"
+          className="bg-on-surface/10 hover:bg-on-surface/20 p-4 rounded-xl flex items-center justify-center border border-on-surface/10 transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+          onClick={handleOpenEditModal}
+          disabled={selectedGameRecord?.id == null}
+          aria-label="Editar nombre del juego seleccionado"
+          title={
+            selectedGameRecord?.id == null
+              ? "No se puede editar este nombre de juego"
+              : "Editar nombre del juego"
+          }
+        >
+          <span className="material-symbols-outlined text-primary">edit</span>
+        </button>
       </div>
+      {(modalGameNameOpen || modalEditGameNameOpen) && (
+        <GameNameFormModal
+          onClose={
+            modalEditGameNameOpen ? handleCloseEditModal : handleCloseModal
+          }
+          onGameNameCreated={handleGameNameCreated}
+          onGameNameUpdated={handleGameNameUpdated}
+          gameName={
+            modalEditGameNameOpen && selectedGameRecord?.id != null
+              ? selectedGameRecord
+              : undefined
+          }
+        />
+      )}
     </div>
   );
 }
