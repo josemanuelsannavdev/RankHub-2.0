@@ -44,58 +44,56 @@ function TeamCreateModal({ onClose, onCreateTeam, existingSelectedPlayerIds, ini
           : "Define the team name, points, and members for the new team."
       }
     >
-      <div className="flex-1 overflow-y-auto ">
-        <form onSubmit={handleSubmit}>
-          <div className="flex-1 overflow-y-auto px-6 py-2 space-y-4">
-            <FormInput
-              label="Team Name"
-              type="text"
-              placeholder="Ej: Los Titanes"
-              value={teamName}
-              onChange={(event) => setTeamName(event.target.value)}
-            />
-            <FormInput
-              label="Points"
-              type="number"
-              placeholder="Ej: 1200"
-              value={points}
-              onChange={(event) => setPoints(event.target.value)}
-            />
+      <form className="flex min-h-0 flex-1 flex-col" onSubmit={handleSubmit}>
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 py-2 space-y-4">
+          <FormInput
+            label="Team Name"
+            type="text"
+            placeholder="Ej: Los Titanes"
+            value={teamName}
+            onChange={(event) => setTeamName(event.target.value)}
+          />
+          <FormInput
+            label="Points"
+            type="number"
+            placeholder="Ej: 1200"
+            value={points}
+            onChange={(event) => setPoints(event.target.value)}
+          />
 
-            <div className="pt-2">
-              <ParticipantActions
-                primaryAction={{
-                  icon: "person_add",
-                  label: "Add Player",
-                  onClick: openPlayerModal,
-                }}
-                secondaryAction={{
-                  icon: "group_add",
-                  label: "Add Guest",
-                  onClick: openGuestModal,
-                }}
+          <div className="pt-2">
+            <ParticipantActions
+              primaryAction={{
+                icon: "person_add",
+                label: "Add Player",
+                onClick: openPlayerModal,
+              }}
+              secondaryAction={{
+                icon: "group_add",
+                label: "Add Guest",
+                onClick: openGuestModal,
+              }}
+            />
+          </div>
+
+          <div className="space-y-3 pt-2">
+            {members.map((member) => (
+              <TeamMemberCard
+                key={`${member.id}-${member.name}`}
+                avatarUrl={member.avatarUrl}
+                name={member.name}
+                role={member.role}
+                onRemove={() => handleMemberRemoved(member)}
               />
-            </div>
-
-            <div className="space-y-3 pt-2">
-              {members.map((member) => (
-                <TeamMemberCard
-                  key={`${member.id}-${member.name}`}
-                  avatarUrl={member.avatarUrl}
-                  name={member.name}
-                  role={member.role}
-                  onRemove={() => handleMemberRemoved(member)}
-                />
-              ))}
-            </div>
+            ))}
           </div>
+        </div>
 
-          <div className="p-6 space-y-3 bg-gradient-to-t from-background-dark to-transparent">
-            <SubmitButton text={isEditMode ? "Save Changes" : "Create Team"} />
-            <CancelButton text="Cancel" onClick={onClose} />
-          </div>
-        </form>
-      </div>
+        <div className="shrink-0 p-6 space-y-3 bg-gradient-to-t from-background-dark to-transparent">
+          <SubmitButton text={isEditMode ? "Save Changes" : "Create Team"} />
+          <CancelButton text="Cancel" onClick={onClose} />
+        </div>
+      </form>
       {isPlayerModalOpen && (
         <PlayerSelectModal
           onClose={closePlayerModal}

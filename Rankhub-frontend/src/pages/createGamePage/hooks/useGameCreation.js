@@ -66,6 +66,7 @@ export const useGameCreation = () => {
 
 
       try {
+        console.log(`Creating ${config.label} with data:`, formData);
         const createdGame = await config.apiCall(formData);
         showSuccess(config.successMessage);
         await sendGameCreatedMessage(createdGame?.data?.name ?? formData?.name);

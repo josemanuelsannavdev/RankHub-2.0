@@ -105,23 +105,28 @@ export const useGameSelector = (options, value, onGameChange) => {
     setModalGameNameOpen(false);
   }, []);
 
-  const handleGameNameCreated = useCallback((newGame) => {
-    const newGameName = getGameNameValue(newGame);
+  const handleGameNameCreated = useCallback(
+    (newGame) => {
+      const newGameName = getGameNameValue(newGame);
 
-    if (!newGameName) {
-      return;
-    }
+      if (!newGameName) {
+        return;
+      }
 
-    setGameNames((currentGameNames) => {
-      const withoutDuplicate = currentGameNames.filter(
-        (gameName) => gameName !== newGameName,
-      );
+      setGameNames((currentGameNames) => {
+        const withoutDuplicate = currentGameNames.filter(
+          (gameName) => gameName !== newGameName,
+        );
 
-      return [...withoutDuplicate, newGameName].toSorted((a, b) =>
-        a.localeCompare(b, "es", { sensitivity: "base" }),
-      );
-    });
-  }, []);
+        return [...withoutDuplicate, newGameName].toSorted((a, b) =>
+          a.localeCompare(b, "es", { sensitivity: "base" }),
+        );
+      });
+      setInternalSelectedGameName(newGameName);
+      onGameChange?.(newGameName);
+    },
+    [onGameChange],
+  );
 
   const handleGameChange = useCallback(
     (event) => {
